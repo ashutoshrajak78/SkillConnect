@@ -12,9 +12,14 @@ import com.project.skill_connect.dto.ProfileUpdateRequest;
 import com.project.skill_connect.services.ProfileService;
 
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+
 import com.project.skill_connect.dto.PublicFreelancerProfileResponse;
 
 import jakarta.validation.Valid;
+import org.springframework.http.MediaType;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @RestController
 @RequestMapping("/api/users")
@@ -55,6 +60,19 @@ public class ProfileController {
                 profileService.getFreelancerProfile(userId);
 
         return ResponseEntity.ok(profile);
+    }
+
+    @PostMapping(
+        value = "/me/profile-picture",
+        consumes = MediaType.MULTIPART_FORM_DATA_VALUE
+    )
+    public ResponseEntity<ProfileResponse> uploadProfilePicture(
+            @RequestParam("file") MultipartFile file) {
+
+        ProfileResponse response =
+                profileService.uploadProfilePicture(file);
+
+        return ResponseEntity.ok(response);
     }
 
     

@@ -17,18 +17,24 @@ import com.project.skill_connect.repositories.UserRepository;
 
 import com.project.skill_connect.exceptions.ResourceNotFoundException;
 import org.springframework.security.access.AccessDeniedException;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 @Service
 public class PortfolioService {
 
     private final PortfolioRepository portfolioRepository;
     private final UserRepository userRepository;
+    private final ImageStorageService imageStorageService;
 
     public PortfolioService(
             PortfolioRepository portfolioRepository,
-            UserRepository userRepository) {
+            UserRepository userRepository,
+            ImageStorageService imageStorageService) {
         this.portfolioRepository = portfolioRepository;
         this.userRepository = userRepository;
+        this.imageStorageService = imageStorageService;
     }
 
     // Get currently authenticated user
@@ -114,6 +120,51 @@ public class PortfolioService {
         return mapToResponse(updatedPortfolio);
     }
 
+        // Upload or replace portfolio project image
+        @Transactional
+        public PortfolioResponse uploadPortfolioImage(
+                Long portfolioId,
+                MultipartFile file) {
+
+        User freelancer = getAuthenticatedFreelancer();
+
+        Portfolio portfolio = portfolioRepository
+                .findByIdAndFreelancerId(
+                        portfolioId,
+                        freelancer.getId())
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "Portfolio project not found"));
+
+        // Store existing image URL
+        String oldImageUrl = portfolio.getImageUrl();
+
+        // Upload new image
+        String newImageUrl = imageStorageService.storeImage(file);
+
+        // Update portfolio image
+        portfolio.setImageUrl(newImageUrl);
+
+        Portfolio updatedPortfolio =
+                portfolioRepository.save(portfolio);
+
+        // Delete old image after successful database commit
+        if (oldImageUrl != null && !oldImageUrl.equals(newImageUrl)) {
+
+                TransactionSynchronizationManager.registerSynchronization(
+                        new TransactionSynchronization() {
+
+                        @Override
+                        public void afterCommit() {
+                                imageStorageService.deleteImage(oldImageUrl);
+                        }
+                        }
+                );
+        }
+
+        return mapToResponse(updatedPortfolio);
+        }
+
     // Delete portfolio project
     @Transactional
     public void deletePortfolio(Long portfolioId) {
@@ -155,9 +206,10 @@ public class PortfolioService {
                 portfolio.getTechnologies(),
                 portfolio.getProjectUrl(),
                 portfolio.getGithubUrl(),
+                portfolio.getImageUrl(),
                 portfolio.getFreelancer().getId(),
                 portfolio.getCreatedAt(),
                 portfolio.getUpdatedAt()
         );
-    }
+        }
 }

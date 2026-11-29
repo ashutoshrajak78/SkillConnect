@@ -12,14 +12,22 @@ import com.project.skill_connect.repositories.UserRepository;
 
 import com.project.skill_connect.dto.PublicFreelancerProfileResponse;
 import com.project.skill_connect.entities.Role;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 @Service
 public class ProfileService {
 
     private final UserRepository userRepository;
+    private final ImageStorageService imageStorageService;
 
-    public ProfileService(UserRepository userRepository) {
+    public ProfileService(
+            UserRepository userRepository,
+            ImageStorageService imageStorageService) {
+
         this.userRepository = userRepository;
+        this.imageStorageService = imageStorageService;
     }
 
     // Get currently authenticated user
@@ -92,5 +100,38 @@ public class ProfileService {
                 user.getSkills(),
                 user.getProfilePicture()
         );
+    }
+
+   @Transactional
+    public ProfileResponse uploadProfilePicture(MultipartFile file) {
+
+        User user = getAuthenticatedUser();
+
+        // Store the existing image URL
+        String oldImageUrl = user.getProfilePicture();
+
+        // Upload the new image
+        String newImageUrl = imageStorageService.storeImage(file);
+
+        // Update profile picture
+        user.setProfilePicture(newImageUrl);
+
+        User updatedUser = userRepository.save(user);
+
+        // Delete old image only after successful database commit
+        if (oldImageUrl != null && !oldImageUrl.equals(newImageUrl)) {
+
+            TransactionSynchronizationManager.registerSynchronization(
+                    new TransactionSynchronization() {
+
+                        @Override
+                        public void afterCommit() {
+                            imageStorageService.deleteImage(oldImageUrl);
+                        }
+                    }
+            );
+        }
+
+        return mapToProfileResponse(updatedUser);
     }
 }

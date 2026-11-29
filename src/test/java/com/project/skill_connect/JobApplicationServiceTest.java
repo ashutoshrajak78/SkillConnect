@@ -29,9 +29,8 @@ import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.Mockito.*;
 import com.project.skill_connect.services.JobApplicationService;
 
-import com.project.skill_connect.services.JobApplicationService;
 import java.lang.reflect.Field;
-import java.util.List;
+import com.project.skill_connect.services.NotificationService;
 
 @ExtendWith(MockitoExtension.class)
 class JobApplicationServiceTest {
@@ -50,6 +49,9 @@ class JobApplicationServiceTest {
 
     private User freelancer;
     private Job job;
+
+    @Mock
+    private NotificationService notificationService;
 
     @BeforeEach
     void setUp() {

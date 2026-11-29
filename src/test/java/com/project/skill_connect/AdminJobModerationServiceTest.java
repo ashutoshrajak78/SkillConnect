@@ -1,6 +1,8 @@
 package com.project.skill_connect;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.*;
 
 import java.util.List;
@@ -27,7 +29,12 @@ import com.project.skill_connect.entities.*;
 import com.project.skill_connect.repositories.JobRepository;
 import com.project.skill_connect.repositories.UserRepository;
 import com.project.skill_connect.services.AdminJobModerationService;
+import com.project.skill_connect.services.NotificationService;
 import com.project.skill_connect.exceptions.ResourceNotFoundException;
+
+import static org.mockito.Mockito.*;
+import static org.mockito.ArgumentMatchers.*;
+import java.util.Optional;
 
 @ExtendWith(MockitoExtension.class)
 class AdminJobModerationServiceTest {
@@ -43,6 +50,9 @@ class AdminJobModerationServiceTest {
 
     private User admin;
     private Job job;
+
+    @Mock
+    private NotificationService notificationService;
 
     @BeforeEach
     void setUp() {
@@ -151,5 +161,45 @@ class AdminJobModerationServiceTest {
         assertThrows(
                 AccessDeniedException.class,
                 () -> moderationService.approveJob(1L));
+    }
+
+    @Test
+    void approveAlreadyApprovedJob_shouldNotSendDuplicateNotification() {
+
+        job.setStatus(JobStatus.APPROVED);
+
+        when(jobRepository.findById(job.getId()))
+                .thenReturn(Optional.of(job));
+
+        when(jobRepository.save(any(Job.class)))
+                .thenReturn(job);
+
+       moderationService.approveJob(job.getId());
+
+        verify(notificationService, never()).createNotification(
+                any(User.class),
+                anyString(),
+                any(NotificationType.class)
+        );
+    }
+
+    @Test
+    void rejectAlreadyRejectedJob_shouldNotSendDuplicateNotification() {
+
+        job.setStatus(JobStatus.REJECTED);
+
+        when(jobRepository.findById(job.getId()))
+                .thenReturn(Optional.of(job));
+
+        when(jobRepository.save(any(Job.class)))
+                .thenReturn(job);
+
+        moderationService.rejectJob(job.getId());
+
+        verify(notificationService, never()).createNotification(
+                any(User.class),
+                anyString(),
+                any(NotificationType.class)
+        );
     }
 }

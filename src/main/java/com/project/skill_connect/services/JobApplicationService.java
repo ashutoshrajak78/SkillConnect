@@ -19,6 +19,8 @@ import com.project.skill_connect.repositories.JobRepository;
 import com.project.skill_connect.repositories.UserRepository;
 
 import com.project.skill_connect.dto.JobApplicationResponse;
+import com.project.skill_connect.entities.NotificationType;
+import com.project.skill_connect.entities.NotificationType;
 
 @Service
 public class JobApplicationService {
@@ -27,13 +29,18 @@ private final JobApplicationRepository applicationRepository;
 private final JobRepository jobRepository;
 private final UserRepository userRepository;
 
+private final NotificationService notificationService;
+
 public JobApplicationService(
         JobApplicationRepository applicationRepository,
         JobRepository jobRepository,
-        UserRepository userRepository) {
+        UserRepository userRepository,
+        NotificationService notificationService) {
+
     this.applicationRepository = applicationRepository;
     this.jobRepository = jobRepository;
     this.userRepository = userRepository;
+    this.notificationService = notificationService;
 }
 
 // Freelancer applies for a job
@@ -66,7 +73,16 @@ public JobApplicationResponse applyForJob(
     application.setCoverLetter(coverLetter);
     application.setStatus(ApplicationStatus.PENDING);
 
-   JobApplication savedApplication = applicationRepository.save(application);
+        JobApplication savedApplication = applicationRepository.save(application);
+
+        // Notify recruiter about the new application
+        notificationService.createNotification(
+                job.getRecruiter(),
+                freelancer.getName() + " has applied for your job: "
+                        + job.getTitle(),
+                NotificationType.NEW_APPLICATION
+        );
+
         return new JobApplicationResponse(savedApplication);
 }
 
@@ -107,6 +123,7 @@ public List<JobApplicationResponse> getApplicationsForJob(
             .toList();
 }
 
+@Transactional
 public JobApplicationResponse updateApplicationStatus(
         Long applicationId,
         ApplicationStatus status,
@@ -125,9 +142,38 @@ public JobApplicationResponse updateApplicationStatus(
                 "You are not authorized to update this application");
     }
 
+    // Check whether the status actually changed
+    ApplicationStatus previousStatus = application.getStatus();
+
     application.setStatus(status);
 
-    JobApplication updatedApplication = applicationRepository.save(application);
+    JobApplication updatedApplication =
+            applicationRepository.save(application);
+
+    // Notify freelancer only when status changes
+    if (previousStatus != status) {
+
+        if (status == ApplicationStatus.ACCEPTED) {
+
+            notificationService.createNotification(
+                    application.getFreelancer(),
+                    "Congratulations! Your application for "
+                            + application.getJob().getTitle()
+                            + " has been accepted.",
+                    NotificationType.APPLICATION_ACCEPTED
+            );
+
+        } else if (status == ApplicationStatus.REJECTED) {
+
+            notificationService.createNotification(
+                    application.getFreelancer(),
+                    "Your application for "
+                            + application.getJob().getTitle()
+                            + " has been rejected.",
+                    NotificationType.APPLICATION_REJECTED
+            );
+        }
+    }
 
     return new JobApplicationResponse(updatedApplication);
 }

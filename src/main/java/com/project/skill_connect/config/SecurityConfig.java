@@ -38,6 +38,7 @@ public class SecurityConfig {
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
             .authorizeHttpRequests(auth -> auth
+            .requestMatchers("/uploads/**").permitAll()
             .requestMatchers("/api/auth/register", "/api/auth/login", "/error").permitAll()
             .requestMatchers(
                 org.springframework.http.HttpMethod.GET,

@@ -11,6 +11,8 @@ import com.project.skill_connect.dto.PortfolioResponse;
 import com.project.skill_connect.services.PortfolioService;
 
 import jakarta.validation.Valid;
+import org.springframework.http.MediaType;
+import org.springframework.web.multipart.MultipartFile;
 
 @RestController
 @RequestMapping("/api/portfolio")
@@ -49,6 +51,21 @@ public class PortfolioController {
 
         PortfolioResponse response =
                 portfolioService.updatePortfolio(portfolioId, request);
+
+        return ResponseEntity.ok(response);
+    }
+
+    // Upload or replace portfolio project image
+    @PostMapping(
+            value = "/{portfolioId}/image",
+            consumes = MediaType.MULTIPART_FORM_DATA_VALUE
+    )
+    public ResponseEntity<PortfolioResponse> uploadPortfolioImage(
+            @PathVariable Long portfolioId,
+            @RequestParam("file") MultipartFile file) {
+
+        PortfolioResponse response =
+                portfolioService.uploadPortfolioImage(portfolioId, file);
 
         return ResponseEntity.ok(response);
     }
