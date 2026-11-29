@@ -165,9 +165,9 @@ public class PortfolioService {
         return mapToResponse(updatedPortfolio);
         }
 
-    // Delete portfolio project
-    @Transactional
-    public void deletePortfolio(Long portfolioId) {
+        // Delete portfolio project and its uploaded image
+        @Transactional
+        public void deletePortfolio(Long portfolioId) {
 
         User freelancer = getAuthenticatedFreelancer();
 
@@ -175,11 +175,27 @@ public class PortfolioService {
                 .findByIdAndFreelancerId(
                         portfolioId,
                         freelancer.getId())
-               .orElseThrow(() ->
-        new ResourceNotFoundException("Portfolio project not found"));
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "Portfolio project not found"));
+
+        String imageUrl = portfolio.getImageUrl();
 
         portfolioRepository.delete(portfolio);
-    }
+
+        // Delete image only after successful database commit
+        if (imageUrl != null) {
+                TransactionSynchronizationManager.registerSynchronization(
+                        new TransactionSynchronization() {
+
+                        @Override
+                        public void afterCommit() {
+                                imageStorageService.deleteImage(imageUrl);
+                        }
+                        }
+                );
+        }
+        }
 
     // Get public portfolio of a freelancer
     @Transactional(readOnly = true)

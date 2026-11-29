@@ -30,3 +30,14 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# User uploaded images
+/uploads/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
