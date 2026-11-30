@@ -18,7 +18,9 @@ import com.project.skill_connect.dto.UpdateApplicationStatusRequest;
 import com.project.skill_connect.services.JobApplicationService;
 
 import jakarta.validation.Valid;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 
+@SecurityRequirement(name = "bearerAuth")
 @RestController
 @RequestMapping("/api/applications")
 public class JobApplicationController {

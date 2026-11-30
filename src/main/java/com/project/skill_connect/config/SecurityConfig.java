@@ -37,7 +37,15 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
-            .authorizeHttpRequests(auth -> auth
+           .authorizeHttpRequests(auth -> auth
+            // Swagger documentation - public access
+            .requestMatchers(
+                "/swagger-ui/**",
+                "/swagger-ui.html",
+                "/v3/api-docs/**",
+                "/v3/api-docs.yaml"
+            ).permitAll()
+
             .requestMatchers("/uploads/**").permitAll()
             .requestMatchers("/api/auth/register", "/api/auth/login", "/error").permitAll()
             .requestMatchers(

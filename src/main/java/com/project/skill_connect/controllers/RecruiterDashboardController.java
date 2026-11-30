@@ -7,7 +7,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.project.skill_connect.dto.RecruiterDashboardResponse;
 import com.project.skill_connect.services.RecruiterDashboardService;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 
+@SecurityRequirement(name = "bearerAuth")
 @RestController
 @RequestMapping("/api/recruiter")
 public class RecruiterDashboardController {

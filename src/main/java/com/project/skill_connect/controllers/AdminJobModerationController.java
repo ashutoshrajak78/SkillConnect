@@ -10,7 +10,9 @@ import org.springframework.web.bind.annotation.*;
 import com.project.skill_connect.entities.JobStatus;
 import com.project.skill_connect.services.AdminJobModerationService;
 import com.project.skill_connect.dto.AdminJobResponse;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 
+@SecurityRequirement(name = "bearerAuth")
 @RestController
 @RequestMapping("/api/admin/jobs")
 public class AdminJobModerationController {

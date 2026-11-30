@@ -7,7 +7,9 @@ import org.springframework.web.bind.annotation.*;
 
 import com.project.skill_connect.dto.NotificationResponse;
 import com.project.skill_connect.services.NotificationService;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 
+@SecurityRequirement(name = "bearerAuth")
 @RestController
 @RequestMapping("/api/notifications")
 public class NotificationController {

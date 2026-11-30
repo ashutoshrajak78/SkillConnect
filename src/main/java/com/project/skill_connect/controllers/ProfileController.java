@@ -20,6 +20,7 @@ import jakarta.validation.Valid;
 import org.springframework.http.MediaType;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.bind.annotation.RequestParam;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 
 @RestController
 @RequestMapping("/api/users")
@@ -32,6 +33,7 @@ public class ProfileController {
     }
 
     // Get logged-in user's profile
+    @SecurityRequirement(name = "bearerAuth")
     @GetMapping("/me")
     public ResponseEntity<ProfileResponse> getMyProfile() {
 
@@ -41,6 +43,7 @@ public class ProfileController {
     }
 
     // Update logged-in user's profile
+    @SecurityRequirement(name = "bearerAuth")
     @PutMapping("/me")
     public ResponseEntity<ProfileResponse> updateMyProfile(
             @Valid @RequestBody ProfileUpdateRequest request) {

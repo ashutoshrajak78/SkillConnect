@@ -13,6 +13,7 @@ import com.project.skill_connect.services.PortfolioService;
 import jakarta.validation.Valid;
 import org.springframework.http.MediaType;
 import org.springframework.web.multipart.MultipartFile;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 
 @RestController
 @RequestMapping("/api/portfolio")
@@ -25,6 +26,7 @@ public class PortfolioController {
     }
 
     // Create portfolio project
+    @SecurityRequirement(name = "bearerAuth")
     @PostMapping
     public ResponseEntity<PortfolioResponse> createPortfolio(
             @Valid @RequestBody PortfolioRequest request) {
@@ -36,6 +38,7 @@ public class PortfolioController {
     }
 
     // Get logged-in freelancer's portfolio
+    @SecurityRequirement(name = "bearerAuth")
     @GetMapping("/me")
     public ResponseEntity<List<PortfolioResponse>> getMyPortfolio() {
 
@@ -44,6 +47,7 @@ public class PortfolioController {
     }
 
     // Update portfolio project
+    @SecurityRequirement(name = "bearerAuth")
     @PutMapping("/{portfolioId}")
     public ResponseEntity<PortfolioResponse> updatePortfolio(
             @PathVariable Long portfolioId,
@@ -56,6 +60,7 @@ public class PortfolioController {
     }
 
     // Upload or replace portfolio project image
+    @SecurityRequirement(name = "bearerAuth")
     @PostMapping(
             value = "/{portfolioId}/image",
             consumes = MediaType.MULTIPART_FORM_DATA_VALUE
@@ -71,6 +76,7 @@ public class PortfolioController {
     }
 
     // Delete portfolio project
+    @SecurityRequirement(name = "bearerAuth")
     @DeleteMapping("/{portfolioId}")
     public ResponseEntity<Void> deletePortfolio(
             @PathVariable Long portfolioId) {

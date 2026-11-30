@@ -30,6 +30,7 @@ import org.springframework.validation.annotation.Validated;
 import java.util.Set;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.http.HttpStatus;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 
 @RestController
 @RequestMapping("/api/jobs")
@@ -46,6 +47,7 @@ public class JobController {
     }
 
     // Create a job - Recruiter only
+    @SecurityRequirement (name = "bearerAuth")
     @PreAuthorize("hasRole('RECRUITER')")
     @PostMapping
     public JobResponse createJob(@Valid @RequestBody JobRequest request, Principal principal) {
@@ -59,6 +61,7 @@ public class JobController {
     }
 
     // Update a job - Only the job owner can update it
+    @SecurityRequirement (name = "bearerAuth")
     @PreAuthorize("hasRole('RECRUITER')")
     @PutMapping("/{id}")
     public JobResponse updateJob(
@@ -70,7 +73,7 @@ public class JobController {
     }
 
     // Delete a job - Only the job owner can delete it
-
+    @SecurityRequirement (name = "bearerAuth")
     @PreAuthorize("hasRole('RECRUITER')")
     @DeleteMapping("/{id}")
     public org.springframework.http.ResponseEntity<Void> deleteJob(

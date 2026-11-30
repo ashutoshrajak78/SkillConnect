@@ -7,7 +7,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.project.skill_connect.dto.AdminDashboardResponse;
 import com.project.skill_connect.services.AdminDashboardService;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 
+@SecurityRequirement(name = "bearerAuth")
 @RestController
 @RequestMapping("/api/admin")
 public class AdminDashboardController {

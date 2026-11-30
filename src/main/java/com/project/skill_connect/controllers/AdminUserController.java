@@ -13,7 +13,9 @@ import com.project.skill_connect.entities.Role;
 import com.project.skill_connect.services.AdminUserService;
 
 import jakarta.validation.Valid;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 
+@SecurityRequirement(name = "bearerAuth")
 @RestController
 @RequestMapping("/api/admin/users")
 public class AdminUserController {
