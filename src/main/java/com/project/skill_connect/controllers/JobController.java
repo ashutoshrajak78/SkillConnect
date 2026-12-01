@@ -54,6 +54,14 @@ public class JobController {
         return jobService.createJob(request, principal.getName());
     }
 
+    // Get all jobs posted by the logged-in recruiter
+    @SecurityRequirement(name = "bearerAuth")
+    @PreAuthorize("hasRole('RECRUITER')")
+    @GetMapping("/my")
+    public List<JobResponse> getMyJobs(Principal principal) {
+        return jobService.getMyJobs(principal.getName());
+    }
+
     // Get all jobs - Any authenticated user
     @GetMapping
     public List<JobResponse> getAllJobs() {

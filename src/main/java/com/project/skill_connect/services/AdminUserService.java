@@ -111,30 +111,6 @@ public class AdminUserService {
         return new AdminUserResponse(updatedUser);
     }
 
-    // Delete user
-//     @Transactional
-//     public void deleteUser(Long userId) {
-
-//         User admin = getCurrentAdmin();
-
-//         User user = userRepository.findById(userId)
-//                 .orElseThrow(() -> new ResourceNotFoundException(
-//                         "User not found with ID: " + userId));
-
-//         if (admin.getId().equals(user.getId())) {
-//             throw new AccessDeniedException(
-//                     "Admin cannot delete their own account");
-//         }
-
-//         if (user.getRole() == Role.ADMIN
-//                 && userRepository.countByRole(Role.ADMIN) <= 1) {
-
-//             throw new AccessDeniedException(
-//                     "Cannot delete the last remaining admin");
-//         }
-
-//         userRepository.delete(user);
-//     }
 
     @Transactional
     public AdminUserResponse deactivateUser(Long userId) {

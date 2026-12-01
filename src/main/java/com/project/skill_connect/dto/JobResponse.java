@@ -2,6 +2,7 @@ package com.project.skill_connect.dto;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import com.project.skill_connect.entities.JobStatus;
 
 public class JobResponse {
 
@@ -13,6 +14,7 @@ public class JobResponse {
     private String employmentType;
     private String recruiterName;
     private LocalDateTime createdAt;
+    private JobStatus status;
 
     public JobResponse() {
     }
@@ -25,7 +27,8 @@ public class JobResponse {
             BigDecimal salary,
             String employmentType,
             String recruiterName,
-            LocalDateTime createdAt) {
+            LocalDateTime createdAt,
+            JobStatus status) {
 
         this.id = id;
         this.title = title;
@@ -35,10 +38,15 @@ public class JobResponse {
         this.employmentType = employmentType;
         this.recruiterName = recruiterName;
         this.createdAt = createdAt;
+        this.status = status;
     }
 
     public Long getId() {
         return id;
+    }
+
+    public JobStatus getStatus() {
+        return status;
     }
 
     public String getTitle() {

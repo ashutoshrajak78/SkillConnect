@@ -44,6 +44,19 @@ public class JobService {
                 .toList();
     }
 
+    // Get all jobs posted by the logged-in recruiter
+    @Transactional(readOnly = true)
+    public List<JobResponse> getMyJobs(String recruiterEmail) {
+
+        User recruiter = userRepository.findByEmail(recruiterEmail)
+                .orElseThrow(() -> new ResourceNotFoundException("Recruiter not found"));
+
+        return jobRepository.findByRecruiterId(recruiter.getId())
+                .stream()
+                .map(this::toJobResponse)
+                .toList();
+    }
+
     // Get a job by ID
     @Transactional(readOnly = true)
     public JobResponse getJobById(Long id) {
@@ -129,7 +142,8 @@ public class JobService {
             job.getSalary(),
             job.getEmploymentType(),
             job.getRecruiter().getName(),
-            job.getCreatedAt()
+            job.getCreatedAt(),
+            job.getStatus()
     );
     }
 

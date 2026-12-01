@@ -1,0 +1,570 @@
+/* =========================
+   GLOBAL STYLES
+========================= */
+
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --dark: #14213d;
+    --text: #64748b;
+    --light-bg: #f5f8ff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--dark);
+    overflow-x: hidden;
+}
+
+section {
+    scroll-margin-top: 75px;
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    padding: 16px 0;
+}
+
+.navbar-brand {
+    font-size: 25px;
+    color: var(--dark) !important;
+    letter-spacing: -1px;
+}
+
+.brand-icon {
+    color: var(--primary);
+    margin-right: 5px;
+}
+
+.nav-link {
+    color: #475569;
+    font-weight: 500;
+    margin: 0 10px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--primary) !important;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+}
+
+.btn {
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero-section {
+    padding: 155px 0 100px;
+    background: linear-gradient(120deg, #f8faff, #edf3ff);
+    overflow: hidden;
+}
+
+.hero-badge {
+    display: inline-block;
+    background: #e0ebff;
+    color: var(--primary-dark);
+    padding: 9px 16px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.hero-title {
+    font-size: clamp(38px, 5vw, 58px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -2px;
+}
+
+.hero-title span {
+    color: var(--primary);
+}
+
+.hero-description {
+    max-width: 520px;
+    color: var(--text);
+    line-height: 1.8;
+    font-size: 16px;
+    margin-top: 22px;
+}
+
+.hero-trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    color: #475569;
+    font-size: 13px;
+}
+
+.hero-trust i {
+    color: #16a34a;
+    margin-right: 5px;
+}
+
+
+/* Hero Visual */
+
+.hero-visual {
+    min-height: 400px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.visual-circle {
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #bfdbfe, #dbeafe);
+    position: absolute;
+}
+
+.visual-card {
+    background: white;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 20px 60px rgba(30, 64, 175, 0.12);
+    position: absolute;
+    z-index: 2;
+}
+
+.main-card {
+    width: 350px;
+}
+
+.visual-icon {
+    width: 55px;
+    height: 55px;
+    background: #dbeafe;
+    color: var(--primary);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+}
+
+.main-card h5 {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.main-card p {
+    color: var(--text);
+    font-size: 12px;
+    margin-bottom: 0;
+}
+
+.visual-progress {
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 10px;
+}
+
+.visual-progress span {
+    display: block;
+    width: 70%;
+    height: 100%;
+    background: var(--primary);
+    border-radius: 10px;
+}
+
+.floating-card {
+    bottom: 30px;
+    right: -5px;
+    padding: 18px;
+}
+
+.floating-icon {
+    width: 45px;
+    height: 45px;
+    background: #dcfce7;
+    color: #16a34a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+}
+
+.floating-card h6 {
+    margin-bottom: 3px;
+    font-weight: 700;
+}
+
+.floating-card small {
+    color: var(--text);
+}
+
+.visual-decoration {
+    position: absolute;
+    width: 45px;
+    height: 45px;
+    background: white;
+    color: var(--primary);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    z-index: 3;
+    font-size: 20px;
+}
+
+.decoration-one {
+    top: 45px;
+    right: 60px;
+}
+
+.decoration-two {
+    bottom: 55px;
+    left: 35px;
+}
+
+
+/* =========================
+   SECTION HEADINGS
+========================= */
+
+.section-heading {
+    max-width: 650px;
+    margin: auto;
+}
+
+.section-label {
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-size: 36px;
+    font-weight: 800;
+    margin-top: 15px;
+    letter-spacing: -1px;
+}
+
+.section-heading p {
+    color: var(--text);
+    line-height: 1.8;
+    margin-top: 15px;
+}
+
+
+/* =========================
+   OPPORTUNITIES
+========================= */
+
+.opportunities-section {
+    padding: 100px 0;
+}
+
+.opportunity-card {
+    height: 100%;
+    padding: 35px 28px;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    transition: 0.3s ease;
+    background: white;
+}
+
+.opportunity-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.07);
+    border-color: #bfdbfe;
+}
+
+.opportunity-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+    margin-bottom: 25px;
+}
+
+.freelancer-icon {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.recruiter-icon {
+    background: #ede9fe;
+    color: #7c3aed;
+}
+
+.client-icon {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.opportunity-card h4 {
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.opportunity-card p {
+    color: var(--text);
+    line-height: 1.8;
+    font-size: 14px;
+    min-height: 75px;
+}
+
+.opportunity-card a {
+    text-decoration: none;
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.opportunity-card a i {
+    margin-left: 5px;
+}
+
+
+/* =========================
+   HOW IT WORKS
+========================= */
+
+.how-section {
+    background: var(--light-bg);
+    padding: 100px 0;
+}
+
+.step-card {
+    height: 100%;
+    background: white;
+    border-radius: 15px;
+    padding: 35px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.03);
+}
+
+.step-number {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    font-size: 28px;
+    font-weight: 800;
+    color: #dbeafe;
+}
+
+.step-icon {
+    font-size: 38px;
+    color: var(--primary);
+    display: block;
+    margin: 20px 0;
+}
+
+.step-card h5 {
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.step-card p {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* =========================
+   CTA SECTION
+========================= */
+
+.cta-section {
+    padding: 90px 0;
+    background: linear-gradient(120deg, #1e40af, #2563eb);
+}
+
+.cta-content {
+    max-width: 650px;
+    margin: auto;
+    color: white;
+}
+
+.cta-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #bfdbfe;
+}
+
+.cta-content h2 {
+    font-size: 43px;
+    font-weight: 800;
+    margin: 20px 0;
+}
+
+.cta-content p {
+    color: #dbeafe;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.cta-content .btn {
+    color: var(--primary-dark);
+    padding: 13px 28px;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+    background: #0f172a;
+    color: white;
+    padding: 45px 0 25px;
+}
+
+.footer-brand {
+    font-size: 23px;
+    font-weight: 800;
+    color: white;
+    text-decoration: none;
+}
+
+.footer-brand i {
+    color: #60a5fa;
+}
+
+.footer-text {
+    color: #94a3b8;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.footer a:not(.footer-brand) {
+    color: #cbd5e1;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 14px;
+}
+
+.footer a:hover {
+    color: white;
+}
+
+.footer hr {
+    border-color: #334155;
+    margin-top: 30px;
+}
+
+.copyright {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 991px) {
+
+    .hero-section {
+        padding-top: 130px;
+    }
+
+    .hero-visual {
+        min-height: 380px;
+    }
+
+    .floating-card {
+        right: 0;
+    }
+
+}
+
+@media (max-width: 576px) {
+
+    .hero-section {
+        padding: 120px 0 60px;
+    }
+
+    .hero-title {
+        font-size: 39px;
+    }
+
+    .hero-trust {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .hero-visual {
+        min-height: 330px;
+    }
+
+    .visual-circle {
+        width: 270px;
+        height: 270px;
+    }
+
+    .main-card {
+        width: 290px;
+        padding: 18px;
+    }
+
+    .floating-card {
+        bottom: 0;
+        right: -5px;
+        padding: 12px;
+    }
+
+    .decoration-one {
+        right: 5px;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+
+    .opportunities-section,
+    .how-section {
+        padding: 70px 0;
+    }
+
+    .cta-content h2 {
+        font-size: 33px;
+    }
+
+    .footer a:not(.footer-brand) {
+        margin: 0 10px 0 0;
+    }
+
+}

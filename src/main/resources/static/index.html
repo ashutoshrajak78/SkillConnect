@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SkillConnect | Connect Skills With Opportunities</title>
+
+    <meta name="description"
+          content="SkillConnect connects talented freelancers, recruiters and clients. Discover opportunities and hire skilled professionals.">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="index.html">
+            <span class="brand-icon"><i class="bi bi-people-fill"></i></span>
+            SkillConnect
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link active" href="index.html">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#how-it-works">How It Works</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#opportunities">Opportunities</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#about">About</a>
+                </li>
+            </ul>
+
+            <div class="d-flex gap-2">
+                <a href="login.html" class="btn btn-outline-primary px-4">
+                    Login
+                </a>
+
+                <a href="register.html" class="btn btn-primary px-4">
+                    Get Started
+                </a>
+            </div>
+
+        </div>
+    </div>
+</nav>
+
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-6">
+
+                <span class="hero-badge">
+                    <i class="bi bi-stars"></i>
+                    Opportunities meet talent
+                </span>
+
+                <h1 class="hero-title">
+                    Connect Your <span>Skills</span><br>
+                    With The Right<br>
+                    Opportunities.
+                </h1>
+
+                <p class="hero-description">
+                    Whether you're looking for your next career opportunity
+                    or searching for the right talent, SkillConnect brings
+                    professionals and opportunities together.
+                </p>
+
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a href="register.html?role=FREELANCER"
+                       class="btn btn-primary btn-lg">
+                        Find Opportunities
+                        <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+
+                    <a href="register.html?role=RECRUITER"
+                       class="btn btn-outline-dark btn-lg">
+                        Hire Talent
+                    </a>
+                </div>
+
+                <div class="hero-trust mt-5">
+                    <div>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Discover opportunities
+                    </div>
+
+                    <div>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Connect directly
+                    </div>
+
+                    <div>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Showcase your skills
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- Hero Illustration -->
+            <div class="col-lg-6 mt-5 mt-lg-0">
+
+                <div class="hero-visual">
+
+                    <div class="visual-circle"></div>
+
+                    <div class="visual-card main-card">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="visual-icon">
+                                <i class="bi bi-briefcase-fill"></i>
+                            </div>
+
+                            <div>
+                                <h5>Find Your Next Opportunity</h5>
+                                <p>Explore jobs that match your skills.</p>
+                            </div>
+                        </div>
+
+                        <div class="visual-progress mt-4">
+                            <span></span>
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-3">
+                            <small>Career opportunities</small>
+                            <small class="text-primary fw-semibold">Explore</small>
+                        </div>
+                    </div>
+
+
+                    <div class="visual-card floating-card">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="floating-icon">
+                                <i class="bi bi-person-check-fill"></i>
+                            </div>
+
+                            <div>
+                                <h6>Talent Connected!</h6>
+                                <small>Build meaningful connections</small>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="visual-decoration decoration-one">
+                        <i class="bi bi-lightning-charge-fill"></i>
+                    </div>
+
+                    <div class="visual-decoration decoration-two">
+                        <i class="bi bi-stars"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- Opportunities Section -->
+<section class="opportunities-section" id="opportunities">
+
+    <div class="container">
+
+        <div class="section-heading text-center">
+            <span class="section-label">EXPLORE SKILLCONNECT</span>
+
+            <h2>One Platform. Multiple Opportunities.</h2>
+
+            <p>
+                Whether you want to work, hire or collaborate,
+                SkillConnect helps you take the next step.
+            </p>
+        </div>
+
+
+        <div class="row g-4 mt-4">
+
+            <!-- Freelancer -->
+            <div class="col-md-4">
+                <div class="opportunity-card">
+
+                    <div class="opportunity-icon freelancer-icon">
+                        <i class="bi bi-code-slash"></i>
+                    </div>
+
+                    <h4>For Freelancers</h4>
+
+                    <p>
+                        Showcase your expertise, build your portfolio,
+                        discover jobs and connect with clients.
+                    </p>
+
+                    <a href="register.html?role=FREELANCER">
+                        Explore opportunities
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                </div>
+            </div>
+
+
+            <!-- Recruiter -->
+            <div class="col-md-4">
+                <div class="opportunity-card">
+
+                    <div class="opportunity-icon recruiter-icon">
+                        <i class="bi bi-building"></i>
+                    </div>
+
+                    <h4>For Recruiters</h4>
+
+                    <p>
+                        Publish job opportunities, discover skilled
+                        professionals and manage applications.
+                    </p>
+
+                    <a href="register.html?role=RECRUITER">
+                        Find talent
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                </div>
+            </div>
+
+
+            <!-- Clients -->
+            <div class="col-md-4">
+                <div class="opportunity-card">
+
+                    <div class="opportunity-icon client-icon">
+                        <i class="bi bi-person-workspace"></i>
+                    </div>
+
+                    <h4>For Clients</h4>
+
+                    <p>
+                        Connect directly with talented professionals
+                        for your projects and requirements.
+                    </p>
+
+                    <a href="register.html?role=FREELANCER">
+                        Get connected
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- How It Works -->
+<section class="how-section" id="how-it-works">
+
+    <div class="container">
+
+        <div class="section-heading text-center">
+            <span class="section-label">SIMPLE PROCESS</span>
+
+            <h2>How SkillConnect Works</h2>
+
+            <p>
+                Getting started is simple. Create an account
+                and start connecting.
+            </p>
+        </div>
+
+
+        <div class="row g-4 mt-4">
+
+            <div class="col-md-4">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <i class="bi bi-person-plus step-icon"></i>
+
+                    <h5>Create Your Account</h5>
+
+                    <p>
+                        Register as a freelancer or recruiter
+                        and set up your profile.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="col-md-4">
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <i class="bi bi-search step-icon"></i>
+
+                    <h5>Discover Opportunities</h5>
+
+                    <p>
+                        Explore relevant jobs, skills and
+                        professional connections.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="col-md-4">
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <i class="bi bi-handshake step-icon"></i>
+
+                    <h5>Connect & Grow</h5>
+
+                    <p>
+                        Apply for opportunities, hire talent
+                        and build professional relationships.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- About / CTA -->
+<section class="cta-section" id="about">
+
+    <div class="container">
+
+        <div class="cta-content text-center">
+
+            <span class="cta-label">YOUR NEXT STEP STARTS HERE</span>
+
+            <h2>
+                Your Skills Deserve<br>
+                The Right Opportunity.
+            </h2>
+
+            <p>
+                Join SkillConnect and discover a better way
+                to connect with opportunities and talent.
+            </p>
+
+            <a href="register.html" class="btn btn-light btn-lg">
+                Join SkillConnect
+                <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Footer -->
+<footer class="footer">
+
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <div class="col-md-6">
+                <a class="footer-brand" href="index.html">
+                    <i class="bi bi-people-fill"></i>
+                    SkillConnect
+                </a>
+
+                <p class="footer-text">
+                    Connecting skills with opportunities.
+                </p>
+            </div>
+
+
+            <div class="col-md-6 text-md-end mt-3 mt-md-0">
+
+                <a href="index.html">Home</a>
+                <a href="login.html">Login</a>
+                <a href="register.html">Register</a>
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        <p class="copyright text-center mb-0">
+            &copy; 2026 SkillConnect. All rights reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+<!-- Bootstrap JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

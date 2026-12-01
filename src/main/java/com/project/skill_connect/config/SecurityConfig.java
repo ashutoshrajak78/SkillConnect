@@ -38,6 +38,24 @@ public class SecurityConfig {
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
            .authorizeHttpRequests(auth -> auth
+            // Public frontend pages and static resources
+            .requestMatchers(
+                "/",
+                "/index.html",
+                "/login.html",
+                "/register.html",
+                "/jobs.html",
+                "/job-details.html",
+                "/freelancer-dashboard.html",
+                "/recruiter-dashboard.html",
+                "/admin-dashboard.html",
+                "/admin-users.html",
+                "/admin-jobs.html",
+                "/css/**",
+                "/js/**",
+                "/images/**",
+                "/favicon.ico"
+            ).permitAll()
             // Swagger documentation - public access
             .requestMatchers(
                 "/swagger-ui/**",
