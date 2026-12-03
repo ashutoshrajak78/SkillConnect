@@ -31,6 +31,7 @@ import com.project.skill_connect.services.JobApplicationService;
 
 import java.lang.reflect.Field;
 import com.project.skill_connect.services.NotificationService;
+import com.project.skill_connect.entities.JobStatus;
 
 @ExtendWith(MockitoExtension.class)
 class JobApplicationServiceTest {
@@ -64,6 +65,7 @@ class JobApplicationServiceTest {
         job = new Job();
         job.setId(10L);
         job.setTitle("Java Backend Developer");
+        job.setStatus(JobStatus.APPROVED);
     }
 
     @Test

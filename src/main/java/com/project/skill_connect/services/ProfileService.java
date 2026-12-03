@@ -62,7 +62,6 @@ public class ProfileService {
         user.setContact(request.getContact());
         user.setBio(request.getBio());
         user.setSkills(request.getSkills());
-        user.setProfilePicture(request.getProfilePicture());
 
         User updatedUser = userRepository.save(user);
 

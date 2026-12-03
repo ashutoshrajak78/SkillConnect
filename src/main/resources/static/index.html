@@ -27,8 +27,10 @@
 <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
     <div class="container">
 
-        <a class="navbar-brand fw-bold" href="index.html">
-            <span class="brand-icon"><i class="bi bi-people-fill"></i></span>
+        <a class="navbar-brand fw-bold" href="/">
+            <span class="brand-icon">
+                <i class="bi bi-people-fill"></i>
+            </span>
             SkillConnect
         </a>
 
@@ -41,8 +43,9 @@
         <div class="collapse navbar-collapse" id="navbarContent">
 
             <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+
                 <li class="nav-item">
-                    <a class="nav-link active" href="index.html">Home</a>
+                    <a class="nav-link active" href="/">Home</a>
                 </li>
 
                 <li class="nav-item">
@@ -56,16 +59,48 @@
                 <li class="nav-item">
                     <a class="nav-link" href="#about">About</a>
                 </li>
+
+                <!-- Logged-in user dashboard -->
+                <li class="nav-item" id="dashboardNavItem" style="display: none;">
+                    <a class="nav-link" id="dashboardNavLink" href="#">
+                        My Dashboard
+                    </a>
+                </li>
+
+                <!-- Logged-in user profile -->
+                <li class="nav-item" id="profileNavItem" style="display: none;">
+                    <a class="nav-link" href="/profile.html">
+                        My Profile
+                    </a>
+                </li>
+
             </ul>
 
-            <div class="d-flex gap-2">
-                <a href="login.html" class="btn btn-outline-primary px-4">
+            <!-- Guest Navigation -->
+            <div class="d-flex gap-2" id="guestNavActions">
+
+                <a href="/login.html" class="btn btn-outline-primary px-4">
                     Login
                 </a>
 
-                <a href="register.html" class="btn btn-primary px-4">
+                <a href="/register.html" class="btn btn-primary px-4">
                     Get Started
                 </a>
+
+            </div>
+
+            <!-- Authenticated User Navigation -->
+            <div class="d-flex flex-column align-items-lg-end align-items-start gap-2"
+                id="userNavActions"
+                style="display: none !important;">
+
+                <span class="fw-semibold text-primary" id="navUserName"></span>
+
+                <button class="btn btn-outline-danger btn-sm px-3" id="logoutBtn">
+                    <i class="bi bi-box-arrow-right me-1"></i>
+                    Logout
+                </button>
+
             </div>
 
         </div>
@@ -99,8 +134,8 @@
                 </p>
 
                 <div class="d-flex flex-wrap gap-3 mt-4">
-                    <a href="register.html?role=FREELANCER"
-                       class="btn btn-primary btn-lg">
+
+                    <a href="jobs.html" class="btn btn-primary btn-lg">
                         Find Opportunities
                         <i class="bi bi-arrow-right ms-2"></i>
                     </a>
@@ -109,6 +144,7 @@
                        class="btn btn-outline-dark btn-lg">
                         Hire Talent
                     </a>
+
                 </div>
 
                 <div class="hero-trust mt-5">
@@ -226,7 +262,7 @@
                         discover jobs and connect with clients.
                     </p>
 
-                    <a href="register.html?role=FREELANCER">
+                    <a href="jobs.html">
                         Explore opportunities
                         <i class="bi bi-arrow-right"></i>
                     </a>
@@ -274,7 +310,7 @@
                         for your projects and requirements.
                     </p>
 
-                    <a href="register.html?role=FREELANCER">
+                    <a href="jobs.html">
                         Get connected
                         <i class="bi bi-arrow-right"></i>
                     </a>
@@ -429,5 +465,6 @@
 <!-- Bootstrap JavaScript -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
+<script src="/js/home.js"></script>
 </body>
 </html>

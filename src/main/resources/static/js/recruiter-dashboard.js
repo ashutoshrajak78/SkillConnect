@@ -1,14 +1,75 @@
-const API_BASE_URL = "/api";
+(async function () {
 
-const token = localStorage.getItem("skillconnect_token");
-const tokenType = localStorage.getItem("skillconnect_token_type") || "Bearer";
+    const API_BASE_URL = "/api";
 
-let editingJobId = null;
+    const token = localStorage.getItem("skillconnect_token");
+    const tokenType =
+        localStorage.getItem("skillconnect_token_type") || "Bearer";
 
-// Check authentication
-if (!token) {
-    window.location.href = "/login.html";
-}
+    // Check authentication.
+    if (!token) {
+        window.location.replace("/login.html");
+        return;
+    }
+
+    // Verify the logged-in user's role.
+    try {
+
+        const response = await fetch(`${API_BASE_URL}/users/me`, {
+            method: "GET",
+            headers: {
+                "Authorization": `${tokenType} ${token}`
+            }
+        });
+
+        if (response.status === 401) {
+            localStorage.removeItem("skillconnect_token");
+            localStorage.removeItem("skillconnect_token_type");
+
+            window.location.replace("/login.html");
+            return;
+        }
+
+        if (!response.ok) {
+            document.body.innerHTML =
+                "<h3 class='text-center mt-5'>Unable to verify your account. Please try again.</h3>";
+            return;
+        }
+
+        const profile = await response.json();
+
+        if (profile.role !== "RECRUITER") {
+
+            switch (profile.role) {
+
+                case "FREELANCER":
+                    window.location.replace("/freelancer-dashboard.html");
+                    break;
+
+                case "ADMIN":
+                    window.location.replace("/admin-dashboard.html");
+                    break;
+
+                default:
+                    window.location.replace("/");
+            }
+
+            return;
+        }
+
+    } catch (error) {
+
+        console.error("Role verification failed:", error);
+
+        document.body.innerHTML =
+            "<h3 class='text-center mt-5'>Unable to verify your account. Please refresh the page.</h3>";
+
+        return;
+    }
+
+    // Recruiter dashboard initialization starts here.
+
+    let editingJobId = null;
 
 // Load recruiter's jobs
 async function loadMyJobs() {
@@ -456,3 +517,4 @@ function editJob(job) {
         behavior: "smooth"
     });
 }
+})();

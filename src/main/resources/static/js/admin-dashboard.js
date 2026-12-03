@@ -1,14 +1,74 @@
-const API_BASE_URL = "/api";
+(async function () {
 
-const token = localStorage.getItem("skillconnect_token");
-const tokenType = localStorage.getItem("skillconnect_token_type") || "Bearer";
+    const API_BASE_URL = "/api";
 
-const dashboardMessage = document.getElementById("dashboardMessage");
+    const token = localStorage.getItem("skillconnect_token");
+    const tokenType =
+        localStorage.getItem("skillconnect_token_type") || "Bearer";
 
-// Check authentication
-if (!token) {
-    window.location.href = "/login.html";
-}
+    const dashboardMessage = document.getElementById("dashboardMessage");
+
+    // Check authentication.
+    if (!token) {
+        window.location.replace("/login.html");
+        return;
+    }
+
+    // Verify the user's role.
+    try {
+
+        const response = await fetch(`${API_BASE_URL}/users/me`, {
+            method: "GET",
+            headers: {
+                "Authorization": `${tokenType} ${token}`
+            }
+        });
+
+        if (response.status === 401) {
+
+            localStorage.removeItem("skillconnect_token");
+            localStorage.removeItem("skillconnect_token_type");
+
+            window.location.replace("/login.html");
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error("Unable to verify your account.");
+        }
+
+        const profile = await response.json();
+
+        if (profile.role !== "ADMIN") {
+
+            switch (profile.role) {
+
+                case "FREELANCER":
+                    window.location.replace("/freelancer-dashboard.html");
+                    break;
+
+                case "RECRUITER":
+                    window.location.replace("/recruiter-dashboard.html");
+                    break;
+
+                default:
+                    window.location.replace("/");
+            }
+
+            return;
+        }
+
+    } catch (error) {
+
+        console.error("Role verification failed:", error);
+
+        showMessage(
+            "Unable to verify your account. Please refresh the page.",
+            "danger"
+        );
+
+        return;
+    }
 
 // Display messages
 function showMessage(message, type) {
@@ -79,3 +139,4 @@ document.getElementById("logoutBtn").addEventListener("click", function () {
 if (token) {
     loadDashboard();
 }
+})();

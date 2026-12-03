@@ -51,6 +51,7 @@ public class SecurityConfig {
                 "/admin-dashboard.html",
                 "/admin-users.html",
                 "/admin-jobs.html",
+                "/profile.html",
                 "/css/**",
                 "/js/**",
                 "/images/**",

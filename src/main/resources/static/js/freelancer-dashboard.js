@@ -1,5 +1,69 @@
-const token = localStorage.getItem("skillconnect_token");
+(async function () {
 
+    const token = localStorage.getItem("skillconnect_token");
+
+    const tokenType =
+        localStorage.getItem("skillconnect_token_type") || "Bearer";
+
+    // Check authentication.
+    if (!token) {
+        window.location.replace("/login.html");
+        return;
+    }
+
+    // Verify the user's role.
+    try {
+
+        const response = await fetch("/api/users/me", {
+            method: "GET",
+            headers: {
+                "Authorization": `${tokenType} ${token}`
+            }
+        });
+
+        if (response.status === 401) {
+
+            localStorage.removeItem("skillconnect_token");
+            localStorage.removeItem("skillconnect_token_type");
+
+            window.location.replace("/login.html");
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error("Unable to verify your account.");
+        }
+
+        const profile = await response.json();
+
+        if (profile.role !== "FREELANCER") {
+
+            switch (profile.role) {
+
+                case "RECRUITER":
+                    window.location.replace("/recruiter-dashboard.html");
+                    break;
+
+                case "ADMIN":
+                    window.location.replace("/admin-dashboard.html");
+                    break;
+
+                default:
+                    window.location.replace("/");
+            }
+
+            return;
+        }
+
+    } catch (error) {
+
+        console.error("Role verification failed:", error);
+
+        loadingMessage.textContent =
+            "Unable to verify your account. Please refresh the page.";
+
+        return;
+    }
 const loadingMessage = document.getElementById("loadingMessage");
 const errorMessage = document.getElementById("errorMessage");
 const dashboardContent = document.getElementById("dashboardContent");
@@ -18,7 +82,7 @@ async function loadFreelancerDashboard() {
         const response = await fetch("/api/applications/my", {
             method: "GET",
             headers: {
-                "Authorization": `Bearer ${token}`
+                "Authorization": `${tokenType} ${token}`
             }
         });
 
@@ -154,3 +218,5 @@ function displayApplications(applications) {
 }
 
 loadFreelancerDashboard();
+
+})();

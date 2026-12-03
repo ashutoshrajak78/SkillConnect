@@ -79,9 +79,12 @@ function showError(message) {
     errorMessage.style.display = "block";
 }
 
-function configureApplyButton() {
+async function configureApplyButton() {
 
     const token = localStorage.getItem("skillconnect_token");
+    const tokenType =
+        localStorage.getItem("skillconnect_token_type") || "Bearer";
+
     const applySection = document.getElementById("applySection");
 
     if (!token) {
@@ -93,13 +96,60 @@ function configureApplyButton() {
         return;
     }
 
-    document.getElementById("applyButton")
-        .addEventListener("click", applyForJob);
+    try {
+        const response = await fetch("/api/users/me", {
+            method: "GET",
+            headers: {
+                "Authorization": `${tokenType} ${token}`
+            }
+        });
+
+        if (response.status === 401) {
+            localStorage.removeItem("skillconnect_token");
+            localStorage.removeItem("skillconnect_token_type");
+
+            applySection.innerHTML = `
+                <a href="/login.html" class="btn btn-primary apply-btn">
+                    Login to Apply
+                </a>
+            `;
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error("Unable to verify your account.");
+        }
+
+        const profile = await response.json();
+
+        if (profile.role !== "FREELANCER") {
+            applySection.innerHTML = `
+                <div class="alert alert-info">
+                    Only Freelancers can apply for jobs.
+                </div>
+            `;
+            return;
+        }
+
+        document.getElementById("applyButton")
+            .addEventListener("click", applyForJob);
+
+    } catch (error) {
+        console.error("Application access verification failed:", error);
+
+        applySection.innerHTML = `
+            <div class="alert alert-danger">
+                Unable to verify your account. Please refresh the page.
+            </div>
+        `;
+    }
 }
 
 async function applyForJob() {
 
-    const token = localStorage.getItem("skillconnect_token");
+   const token = localStorage.getItem("skillconnect_token");
+const tokenType =
+    localStorage.getItem("skillconnect_token_type") || "Bearer";
     const button = document.getElementById("applyButton");
     const message = document.getElementById("applyMessage");
     const coverLetter = document.getElementById("coverLetter").value.trim();
@@ -131,7 +181,7 @@ async function applyForJob() {
             {
                 method: "POST",
                 headers: {
-                    "Authorization": `Bearer ${token}`,
+                   "Authorization": `${tokenType} ${token}`,
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
