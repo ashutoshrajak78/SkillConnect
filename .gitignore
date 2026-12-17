@@ -41,3 +41,7 @@ build/
 
 # Logs
 *.log
+
+# Uploaded user files
+resumes/
+uploads/
