@@ -369,6 +369,7 @@ async function updateApplicationStatus(applicationId, status, jobId) {
 
 // Initialize dashboard
 loadMyJobs();
+loadSentInvitations();
 
 // Post a new job
 document.getElementById("postJobForm").addEventListener("submit", async function (event) {
@@ -517,4 +518,131 @@ function editJob(job) {
         behavior: "smooth"
     });
 }
+
+// Load invitations sent to freelancers
+async function loadSentInvitations() {
+
+    const container = document.getElementById("sentInvitationsContainer");
+
+    try {
+
+        const response = await fetch(
+            `${API_BASE_URL}/freelancer-invitations/sent`,
+            {
+                method: "GET",
+                headers: {
+                    "Authorization": `${tokenType} ${token}`
+                }
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to load sent invitations.");
+        }
+
+        const invitations = await response.json();
+
+        // Update invitation statistics
+        document.getElementById("totalInvitations").textContent =
+            invitations.length;
+
+        document.getElementById("pendingInvitations").textContent =
+            invitations.filter(item => item.status === "PENDING").length;
+
+        document.getElementById("acceptedInvitations").textContent =
+            invitations.filter(item => item.status === "ACCEPTED").length;
+
+        document.getElementById("rejectedInvitations").textContent =
+            invitations.filter(item => item.status === "REJECTED").length;
+
+        container.innerHTML = "";
+
+        if (invitations.length === 0) {
+
+            container.innerHTML = `
+                <div class="alert alert-info">
+                    You haven't sent any freelancer invitations yet.
+                    Visit Find Freelancers to invite someone.
+                </div>
+            `;
+
+            return;
+        }
+
+        invitations.forEach(invitation => {
+
+            const statusClass = {
+                PENDING: "warning",
+                ACCEPTED: "success",
+                REJECTED: "danger"
+            }[invitation.status] || "secondary";
+
+            const card = document.createElement("div");
+
+            card.className = "card shadow-sm mb-3";
+
+            const invitationDate = invitation.createdAt
+                ? new Date(invitation.createdAt).toLocaleString()
+                : "N/A";
+
+            card.innerHTML = `
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+
+                        <div>
+
+                            <h5 class="fw-bold">
+                                ${escapeHTML(invitation.title)}
+                            </h5>
+
+                            <p class="text-muted mb-1">
+                                Freelancer:
+                                ${escapeHTML(invitation.freelancerName)}
+                            </p>
+
+                            <p class="text-muted mb-1">
+                                ${escapeHTML(invitation.freelancerEmail)}
+                            </p>
+
+                            <small class="text-muted">
+                                Sent: ${escapeHTML(invitationDate)}
+                            </small>
+
+                        </div>
+
+                        <span class="badge bg-${statusClass}">
+                            ${escapeHTML(invitation.status)}
+                        </span>
+
+                    </div>
+
+                    <hr>
+
+                    <h6>Invitation Message</h6>
+
+                    <p class="mb-0" style="white-space: pre-wrap;">
+                        ${escapeHTML(invitation.message)}
+                    </p>
+
+                </div>
+            `;
+
+            container.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        console.error("Sent invitations error:", error);
+
+        container.innerHTML = `
+            <div class="alert alert-danger">
+                Unable to load sent invitations. Please try again.
+            </div>
+        `;
+    }
+}
+
 })();

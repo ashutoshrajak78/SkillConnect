@@ -8,12 +8,167 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        body {
+            background: #101010;
+            color: #F5F5F5;
+        }
+
+        /* Dashboard Header */
+        .dashboard-header h2 {
+            color: #F5F5F5;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #252525 !important;
+            border-bottom: 1px solid #454545;
+        }
+
+        .navbar-brand {
+            color: #F5F5F5 !important;
+        }
+
+        .brand-icon {
+            color: #E63950;
+        }
+
+        /* Dashboard Cards */
+        .dashboard-stat-card {
+            background: #252525;
+            border: 1px solid #454545 !important;
+            border-radius: 12px;
+            transition: 0.2s ease;
+        }
+
+        .dashboard-stat-card:hover {
+            transform: translateY(-3px);
+            border-color: #C41E3A !important;
+        }
+
+        .dashboard-stat-card h3 {
+            color: #E63950;
+            font-weight: 700;
+        }
+
+        .dashboard-stat-card p {
+            color: #B0B0B0 !important;
+        }
+
+        /* General Cards */
+        .card {
+            background: #252525 !important;
+            border: 1px solid #454545 !important;
+            border-radius: 12px;
+            color: #F5F5F5;
+        }
+
+        .card-body {
+            color: #F5F5F5;
+        }
+
+        /* Forms */
+        .form-label {
+            color: #E5E5E5;
+            font-weight: 600;
+        }
+
+        .form-control,
+        .form-select {
+            background: #1B1B1B !important;
+            color: #F5F5F5 !important;
+            border: 1px solid #454545 !important;
+            padding: 11px;
+        }
+
+        .form-control::placeholder {
+            color: #929292;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #C41E3A !important;
+            box-shadow: 0 0 0 3px rgba(196, 30, 58, 0.18) !important;
+        }
+
+        .form-select option {
+            background: #252525;
+            color: #F5F5F5;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: #C41E3A !important;
+            border-color: #C41E3A !important;
+            color: #FFFFFF !important;
+        }
+
+        .btn-primary:hover {
+            background: #991B2B !important;
+            border-color: #991B2B !important;
+        }
+
+        .btn-outline-primary {
+            color: #E63950 !important;
+            border-color: #C41E3A !important;
+        }
+
+        .btn-outline-primary:hover {
+            background: #C41E3A !important;
+            color: #FFFFFF !important;
+        }
+
+        .btn-outline-danger {
+            color: #FF6578 !important;
+            border-color: #C41E3A !important;
+        }
+
+        .btn-outline-danger:hover {
+            background: #C41E3A !important;
+            color: #FFFFFF !important;
+        }
+
+        /* Section Headings */
+        section h4,
+        .card h4 {
+            color: #F5F5F5;
+        }
+
+        /* Dynamic Content */
+        #jobsContainer,
+        #applicationsContainer {
+            color: #F5F5F5;
+        }
+
+        #jobsContainer .card,
+        #applicationsContainer .card {
+            margin-bottom: 15px;
+        }
+
+        /* Messages */
+        #postJobMessage .alert {
+            border-radius: 8px;
+        }
+
+        /* Responsive */
+        @media (max-width: 576px) {
+            .dashboard-stat-card .card-body {
+                padding: 15px;
+            }
+
+            .dashboard-stat-card h3 {
+                font-size: 24px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
 <!-- Navbar -->
-<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+<nav class="navbar navbar-expand-lg navbar-light shadow-sm">
     <div class="container">
 
         <a class="navbar-brand fw-bold" href="/">
@@ -41,16 +196,32 @@
                     <a class="nav-link" href="/jobs.html">Explore Opportunities</a>
                 </li>
 
+                <li class="nav-item">
+                    <a class="nav-link" href="/freelancers.html">
+                        <i class="bi bi-people me-1"></i>
+                        Find Freelancers
+                    </a>
+                </li>
+
                 <li class="nav-item" id="dashboardNavItem">
                     <a class="nav-link active"
-                    id="dashboardNavLink"
-                    href="/recruiter-dashboard.html">
+                       id="dashboardNavLink"
+                       href="/recruiter-dashboard.html">
                         My Dashboard
                     </a>
                 </li>
 
                 <li class="nav-item" id="profileNavItem" style="display:none;">
                     <a class="nav-link" href="/profile.html">My Profile</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/notifications.html">
+                        <i class="bi bi-bell me-1"></i>
+                        Notifications
+                        <span id="notificationBadge"
+                            class="badge bg-danger ms-1 d-none">0</span>
+                    </a>
                 </li>
 
             </ul>
@@ -88,7 +259,8 @@
 
 <div class="container py-5">
 
-    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+    <!-- Dashboard Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3 dashboard-header">
         <div>
             <h2 class="fw-bold">Recruiter Dashboard</h2>
             <p class="text-muted mb-0">Manage your job postings and applications.</p>
@@ -96,7 +268,7 @@
 
         <button class="btn btn-primary" data-bs-toggle="collapse"
                 data-bs-target="#postJobSection">
-            + Post a Job
+            <i class="bi bi-plus-lg me-1"></i> Post a Job
         </button>
     </div>
 
@@ -104,37 +276,78 @@
     <div class="row g-3 mb-5">
 
         <div class="col-md-3 col-6">
-            <div class="card shadow-sm border-0">
+            <div class="card dashboard-stat-card">
                 <div class="card-body">
-                    <p class="text-muted mb-1">Total Jobs</p>
+                    <p class="mb-1">Total Jobs</p>
                     <h3 id="totalJobs">0</h3>
                 </div>
             </div>
         </div>
 
         <div class="col-md-3 col-6">
-            <div class="card shadow-sm border-0">
+            <div class="card dashboard-stat-card">
                 <div class="card-body">
-                    <p class="text-muted mb-1">Pending</p>
+                    <p class="mb-1">Pending</p>
                     <h3 id="pendingJobs">0</h3>
                 </div>
             </div>
         </div>
 
         <div class="col-md-3 col-6">
-            <div class="card shadow-sm border-0">
+            <div class="card dashboard-stat-card">
                 <div class="card-body">
-                    <p class="text-muted mb-1">Approved</p>
+                    <p class="mb-1">Approved</p>
                     <h3 id="approvedJobs">0</h3>
                 </div>
             </div>
         </div>
 
         <div class="col-md-3 col-6">
-            <div class="card shadow-sm border-0">
+            <div class="card dashboard-stat-card">
                 <div class="card-body">
-                    <p class="text-muted mb-1">Rejected</p>
+                    <p class="mb-1">Rejected</p>
                     <h3 id="rejectedJobs">0</h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Invitation Statistics -->
+    <div class="row g-3 mb-5">
+
+        <div class="col-md-3 col-6">
+            <div class="card dashboard-stat-card">
+                <div class="card-body">
+                    <p class="mb-1">Total Invitations</p>
+                    <h3 id="totalInvitations">0</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-6">
+            <div class="card dashboard-stat-card">
+                <div class="card-body">
+                    <p class="mb-1">Pending</p>
+                    <h3 id="pendingInvitations">0</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-6">
+            <div class="card dashboard-stat-card">
+                <div class="card-body">
+                    <p class="mb-1">Accepted</p>
+                    <h3 id="acceptedInvitations">0</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-6">
+            <div class="card dashboard-stat-card">
+                <div class="card-body">
+                    <p class="mb-1">Rejected</p>
+                    <h3 id="rejectedInvitations">0</h3>
                 </div>
             </div>
         </div>
@@ -143,7 +356,7 @@
 
     <!-- Post Job Form -->
     <div class="collapse mb-5" id="postJobSection">
-        <div class="card shadow-sm border-0">
+        <div class="card">
             <div class="card-body p-4">
 
                 <h4 class="mb-4">Post a New Job</h4>
@@ -214,6 +427,20 @@
         </div>
     </section>
 
+    <!-- Sent Invitations -->
+    <section class="mt-5">
+
+        <h4 class="fw-bold mb-3">
+            <i class="bi bi-send me-2"></i>
+            Sent Freelancer Invitations
+        </h4>
+
+        <div id="sentInvitationsContainer">
+            <p class="text-muted">Loading sent invitations...</p>
+        </div>
+
+    </section>
+
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
@@ -221,6 +448,7 @@
 <script src="/js/home.js"></script>
 
 <script src="/js/recruiter-dashboard.js"></script>
+<script src="/js/notification-badge.js"></script>
 
 </body>
 </html>

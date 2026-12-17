@@ -55,6 +55,12 @@ public class User {
 
     private String profilePicture;
 
+    @Column(name = "resume_file_name")
+    private String resumeFileName;
+
+    @Column(name = "resume_original_name")
+    private String resumeOriginalName;
+
     @Column(nullable = false)
     private boolean active = true;
 
@@ -164,6 +170,26 @@ public class User {
 
     public void setActive(boolean active) {
         this.active = active;
+    }
+
+    public String getResumeFileName() {
+        return resumeFileName;
+    }
+
+    public void setResumeFileName(String resumeFileName) {
+        this.resumeFileName = resumeFileName;
+    }
+
+    public String getResumeOriginalName() {
+        return resumeOriginalName;
+    }
+
+    public void setResumeOriginalName(String resumeOriginalName) {
+        this.resumeOriginalName = resumeOriginalName;
+    }
+
+    public boolean hasResume() {
+        return resumeFileName != null && !resumeFileName.isBlank();
     }
 
 }

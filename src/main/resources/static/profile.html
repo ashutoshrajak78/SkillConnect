@@ -13,12 +13,316 @@
           rel="stylesheet">
 
     <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+        :root {
+            --profile-bg: #101010;
+            --profile-surface: #1B1B1B;
+            --profile-card: #252525;
+            --profile-text: #F5F5F5;
+            --profile-muted: #B0B0B0;
+            --profile-accent: #C41E3A;
+            --profile-bright: #E63950;
+            --profile-border: #454545;
+        }
+
+        body.profile-page {
+            background: var(--profile-bg) !important;
+            color: var(--profile-text) !important;
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: var(--profile-surface) !important;
+            border-bottom: 1px solid var(--profile-border);
+            padding: 12px 0;
+        }
+
+        .navbar-brand {
+            color: var(--profile-text) !important;
+            font-size: 23px;
+        }
+
+        .brand-icon {
+            color: var(--profile-bright);
+        }
+
+        .nav-link {
+            color: #E5E5E5 !important;
+            font-weight: 500;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--profile-bright) !important;
+        }
+
+        .navbar-toggler {
+            border-color: var(--profile-border);
+        }
+
+        .navbar-toggler-icon {
+            filter: invert(1);
+        }
+
+        #navUserName {
+            color: var(--profile-bright) !important;
+        }
+
+        /* BUTTONS */
+        .btn-primary {
+            background: var(--profile-accent) !important;
+            border-color: var(--profile-accent) !important;
+            color: #FFFFFF !important;
+            font-weight: 600;
+            border-radius: 8px;
+        }
+
+        .btn-primary:hover {
+            background: #991B2B !important;
+            border-color: #991B2B !important;
+        }
+
+        .btn-outline-primary {
+            color: var(--profile-bright) !important;
+            border-color: var(--profile-accent) !important;
+        }
+
+        .btn-outline-primary:hover {
+            background: var(--profile-accent) !important;
+            color: #FFFFFF !important;
+        }
+
+        .btn-outline-danger {
+            color: var(--profile-bright) !important;
+            border-color: var(--profile-accent) !important;
+        }
+
+        .btn-outline-danger:hover {
+            background: var(--profile-accent) !important;
+            color: #FFFFFF !important;
+        }
+
+        .btn-outline-secondary {
+            color: #D0D0D0 !important;
+            border-color: #666666 !important;
+        }
+
+        .btn-outline-secondary:hover {
+            background: #454545 !important;
+            color: #FFFFFF !important;
+        }
+
+        /* PROFILE SECTION */
+        .profile-section {
+            min-height: calc(100vh - 75px);
+            padding: 45px 0 65px;
+            background:
+                radial-gradient(circle at 90% 10%, rgba(196, 30, 58, 0.08), transparent 30%),
+                var(--profile-bg);
+        }
+
+        .profile-welcome h2 {
+            color: var(--profile-text);
+            font-weight: 800;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .profile-welcome p {
+            color: var(--profile-muted);
+            margin-bottom: 0;
+        }
+
+        /* MESSAGE */
+        #messageBox {
+            border-radius: 10px;
+            border: 1px solid var(--profile-border);
+        }
+
+        #messageBox.alert-success {
+            background: #173B29;
+            color: #8CE0B2;
+            border-color: #286B49;
+        }
+
+        #messageBox.alert-danger {
+            background: #401B22;
+            color: #FF9BAA;
+            border-color: #792B3B;
+        }
+
+        #messageBox.alert-warning {
+            background: #3D3218;
+            color: #F6D98A;
+            border-color: #78602B;
+        }
+
+        /* PROFILE CARDS */
+        .profile-card {
+            height: 100%;
+            background: var(--profile-card) !important;
+            border: 1px solid var(--profile-border);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            transition: border-color 0.2s ease;
+        }
+
+        .profile-card:hover {
+            border-color: #65303A;
+        }
+
+        .profile-avatar {
+            width: 125px;
+            height: 125px;
+            border-radius: 50%;
+            background: #401B25;
+            border: 3px solid var(--profile-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .profile-avatar i {
+            font-size: 65px;
+            color: var(--profile-bright);
+        }
+
+        .profile-card h4 {
+            color: var(--profile-text);
+            font-weight: 700;
+        }
+
+        #profileRole {
+            background: #4A1D26 !important;
+            color: #FF9BAA !important;
+            border: 1px solid #792B3B;
+            padding: 7px 13px;
+            border-radius: 20px;
+        }
+
+        .profile-email {
+            color: var(--profile-muted);
+            overflow-wrap: anywhere;
+        }
+
+        .profile-card hr {
+            border-color: var(--profile-border);
+            opacity: 1;
+            margin: 22px 0;
+        }
+
+        .profile-info {
+            color: var(--profile-muted);
+            font-size: 14px;
+            margin-bottom: 16px;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-info i {
+            color: var(--profile-bright);
+            width: 23px;
+            font-size: 16px;
+        }
+
+        .profile-info strong {
+            color: var(--profile-text);
+            margin-right: 5px;
+        }
+
+        /* EDIT PROFILE */
+        .profile-heading-icon {
+            color: var(--profile-bright);
+            font-size: 30px;
+        }
+
+        .profile-card .text-muted {
+            color: var(--profile-muted) !important;
+        }
+
+        .form-label {
+            color: #E5E5E5;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            background: #191919 !important;
+            color: var(--profile-text) !important;
+            border: 1px solid #555555 !important;
+            border-radius: 8px;
+            padding: 11px 13px;
+        }
+
+        .form-control:focus {
+            background: #191919 !important;
+            color: var(--profile-text) !important;
+            border-color: var(--profile-bright) !important;
+            box-shadow: 0 0 0 0.2rem rgba(196, 30, 58, 0.18) !important;
+        }
+
+        .form-control::placeholder {
+            color: #858585 !important;
+        }
+
+        .form-control:read-only {
+            background: #303030 !important;
+            color: #B0B0B0 !important;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+        }
+
+        .profile-card small.text-muted {
+            color: #999999 !important;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                padding-top: 15px;
+            }
+
+            .profile-section {
+                padding-top: 30px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .profile-section {
+                padding: 25px 0 45px;
+            }
+
+            .profile-welcome h2 {
+                font-size: 25px;
+            }
+
+            .profile-card {
+                padding: 22px;
+            }
+
+            .profile-heading-icon {
+                font-size: 24px;
+            }
+        }
+    </style>
 </head>
 
 <body class="profile-page">
 
-<!-- Dynamic Navbar -->
-<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+<!-- DYNAMIC NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark shadow-sm">
     <div class="container">
 
         <a class="navbar-brand fw-bold" href="/">
@@ -62,7 +366,7 @@
 
             </ul>
 
-            <!-- Guest Navigation -->
+            <!-- GUEST NAVIGATION -->
             <div class="d-flex gap-2" id="guestNavActions">
 
                 <a href="/login.html" class="btn btn-outline-primary px-4">
@@ -75,7 +379,7 @@
 
             </div>
 
-            <!-- Authenticated Navigation -->
+            <!-- AUTHENTICATED NAVIGATION -->
             <div class="d-flex flex-column align-items-lg-end align-items-start gap-2"
                  id="userNavActions"
                  style="display:none !important;">
@@ -96,13 +400,12 @@
     </div>
 </nav>
 
-
-<!-- Profile Section -->
+<!-- PROFILE SECTION -->
 <section class="profile-section">
 
     <div class="container">
 
-        <!-- Greeting -->
+        <!-- GREETING -->
         <div class="profile-welcome mb-4">
 
             <h2 id="welcomeMessage">
@@ -115,14 +418,12 @@
 
         </div>
 
-
-        <!-- Message -->
+        <!-- MESSAGE -->
         <div id="messageBox" class="alert d-none" role="alert"></div>
-
 
         <div class="row g-4">
 
-            <!-- Profile Overview -->
+            <!-- PROFILE OVERVIEW -->
             <div class="col-lg-4">
 
                 <div class="profile-card text-center">
@@ -172,8 +473,7 @@
 
             </div>
 
-
-            <!-- Edit Profile -->
+            <!-- EDIT PROFILE -->
             <div class="col-lg-8">
 
                 <div class="profile-card">
@@ -191,7 +491,6 @@
 
                     </div>
 
-
                     <form id="profileForm">
 
                         <div class="mb-3">
@@ -206,7 +505,6 @@
                                    required>
 
                         </div>
-
 
                         <div class="mb-3">
 
@@ -225,7 +523,6 @@
 
                         </div>
 
-
                         <div class="mb-3">
 
                             <label for="contact" class="form-label">
@@ -238,7 +535,6 @@
                                    required>
 
                         </div>
-
 
                         <div class="mb-3">
 
@@ -254,7 +550,6 @@
 
                         </div>
 
-
                         <div class="mb-4">
 
                             <label for="skills" class="form-label">
@@ -268,7 +563,6 @@
                                       placeholder="Example: Java, Spring Boot, MySQL..."></textarea>
 
                         </div>
-
 
                         <div class="d-flex flex-wrap gap-2">
 
@@ -300,8 +594,77 @@
 
     </div>
 
-</section>
+    <!-- RESUME MANAGEMENT - FREELANCERS ONLY -->
+    <div class="row mt-4" id="resumeSection" style="display: none;">
+        <div class="col-12">
+            <div class="profile-card">
 
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <h4 class="mb-1">
+                            <i class="bi bi-file-earmark-pdf me-2"
+                            style="color: var(--profile-bright);"></i>
+                            Resume / CV
+                        </h4>
+
+                        <p class="text-muted mb-0">
+                            Upload your resume so recruiters and clients can review your qualifications.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="alert alert-secondary" id="resumeStatus"
+                    style="background: #303030; color: #E5E5E5; border-color: #555;">
+                    Checking resume status...
+                </div>
+
+                <div class="mb-3">
+                    <label for="resumeFile" class="form-label">
+                        Select Resume (PDF only)
+                    </label>
+
+                    <input type="file"
+                        class="form-control"
+                        id="resumeFile"
+                        accept=".pdf,application/pdf">
+
+                    <small class="text-muted">
+                        Maximum file size: 5 MB. Only PDF files are accepted.
+                    </small>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2">
+
+                    <button type="button"
+                            class="btn btn-primary px-4"
+                            id="uploadResumeBtn">
+                        <i class="bi bi-cloud-upload me-2"></i>
+                        Upload Resume
+                    </button>
+
+                    <button type="button"
+                            class="btn btn-outline-primary px-4"
+                            id="viewResumeBtn"
+                            style="display: none;">
+                        <i class="bi bi-eye me-2"></i>
+                        View Resume
+                    </button>
+
+                    <button type="button"
+                            class="btn btn-outline-danger px-4"
+                            id="deleteResumeBtn"
+                            style="display: none;">
+                        <i class="bi bi-trash me-2"></i>
+                        Delete Resume
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</section>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 

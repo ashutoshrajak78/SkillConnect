@@ -131,6 +131,12 @@ async function configureApplyButton() {
             return;
         }
 
+        // Enable AI analysis only for authenticated freelancers.
+        document.getElementById("aiMatchSection").style.display = "block";
+
+        document.getElementById("analyzeMatchButton")
+            .addEventListener("click", analyzeJobMatch);
+
         document.getElementById("applyButton")
             .addEventListener("click", applyForJob);
 
@@ -145,18 +151,170 @@ async function configureApplyButton() {
     }
 }
 
+// ==========================================
+// AI JOB MATCH ANALYSIS
+// ==========================================
+
+async function analyzeJobMatch() {
+
+    const token = localStorage.getItem("skillconnect_token");
+    const tokenType =
+        localStorage.getItem("skillconnect_token_type") || "Bearer";
+
+    const button = document.getElementById("analyzeMatchButton");
+    const loading = document.getElementById("aiMatchLoading");
+    const errorBox = document.getElementById("aiMatchError");
+    const resultBox = document.getElementById("aiMatchResult");
+
+    errorBox.style.display = "none";
+    resultBox.style.display = "none";
+
+    button.disabled = true;
+    button.innerHTML = `
+        <span class="spinner-border spinner-border-sm me-2"></span>
+        Analyzing...
+    `;
+
+    loading.style.display = "block";
+
+    try {
+
+        const response = await fetch(
+            `/api/ai/job-match/${encodeURIComponent(jobId)}`,
+            {
+                method: "GET",
+                headers: {
+                    "Authorization": `${tokenType} ${token}`
+                }
+            }
+        );
+
+        const responseText = await response.text();
+
+        let data = {};
+
+        try {
+            data = responseText ? JSON.parse(responseText) : {};
+        } catch {
+            data = {};
+        }
+
+        if (!response.ok) {
+
+            if (response.status === 401) {
+                throw new Error("Your session has expired. Please log in again.");
+            }
+
+            if (response.status === 403) {
+                throw new Error("Only freelancers can use AI job analysis.");
+            }
+
+            throw new Error(
+                data.message ||
+                data.error ||
+                "Unable to analyze your job match. Please try again."
+            );
+        }
+
+        displayJobMatch(data);
+
+        resultBox.style.display = "block";
+
+    } catch (error) {
+
+        errorBox.textContent = error.message;
+        errorBox.style.display = "block";
+
+    } finally {
+
+        loading.style.display = "none";
+
+        button.disabled = false;
+        button.innerHTML = `
+            <i class="bi bi-stars me-2"></i>
+            Analyze My Match
+        `;
+    }
+}
+
+function displayJobMatch(data) {
+
+    document.getElementById("matchPercentage").textContent =
+        `${data.matchPercentage}%`;
+
+    // Display matching skills.
+    const matchingSkills = document.getElementById("matchingSkills");
+    matchingSkills.replaceChildren();
+
+    (data.matchingSkills || []).forEach(skill => {
+
+        const badge = document.createElement("span");
+
+        badge.className = "badge bg-success me-2 mb-2 p-2";
+        badge.textContent = skill;
+
+        matchingSkills.appendChild(badge);
+    });
+
+    if (!data.matchingSkills || data.matchingSkills.length === 0) {
+        matchingSkills.textContent = "No matching skills found.";
+    }
+
+    // Display missing skills.
+    const missingSkills = document.getElementById("missingSkills");
+    missingSkills.replaceChildren();
+
+    (data.missingSkills || []).forEach(skill => {
+
+        const badge = document.createElement("span");
+
+        badge.className = "badge bg-danger me-2 mb-2 p-2";
+        badge.textContent = skill;
+
+        missingSkills.appendChild(badge);
+    });
+
+    if (!data.missingSkills || data.missingSkills.length === 0) {
+        missingSkills.textContent = "No missing skills identified.";
+    }
+
+    // Display AI explanation.
+    document.getElementById("matchExplanation").textContent =
+        data.matchExplanation || "No explanation available.";
+
+    // Display recommendations.
+    const recommendations =
+        document.getElementById("matchRecommendations");
+
+    recommendations.replaceChildren();
+
+    (data.recommendations || []).forEach(item => {
+
+        const li = document.createElement("li");
+
+        li.className = "mb-2";
+        li.textContent = item;
+
+        recommendations.appendChild(li);
+    });
+}
+
+// ==========================================
+// APPLY FOR JOB
+// ==========================================
+
 async function applyForJob() {
 
-   const token = localStorage.getItem("skillconnect_token");
-const tokenType =
-    localStorage.getItem("skillconnect_token_type") || "Bearer";
+    const token = localStorage.getItem("skillconnect_token");
+    const tokenType =
+        localStorage.getItem("skillconnect_token_type") || "Bearer";
+
     const button = document.getElementById("applyButton");
     const message = document.getElementById("applyMessage");
     const coverLetter = document.getElementById("coverLetter").value.trim();
 
     message.style.display = "none";
 
-    // Frontend validation
     if (!coverLetter) {
         message.className = "alert alert-danger mt-3";
         message.textContent = "Please enter your cover letter.";
@@ -181,7 +339,7 @@ const tokenType =
             {
                 method: "POST",
                 headers: {
-                   "Authorization": `${tokenType} ${token}`,
+                    "Authorization": `${tokenType} ${token}`,
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
@@ -240,4 +398,5 @@ const tokenType =
         button.textContent = "Apply Now";
     }
 }
+
 loadJobDetails();

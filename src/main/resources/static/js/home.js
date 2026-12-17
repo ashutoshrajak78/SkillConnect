@@ -3,7 +3,8 @@ window.API_BASE_URL = "";
 document.addEventListener("DOMContentLoaded", async function () {
 
     const token = localStorage.getItem("skillconnect_token");
-    const tokenType = localStorage.getItem("skillconnect_token_type") || "Bearer";
+    const tokenType =
+        localStorage.getItem("skillconnect_token_type") || "Bearer";
 
     const guestNavActions = document.getElementById("guestNavActions");
     const userNavActions = document.getElementById("userNavActions");
@@ -15,7 +16,8 @@ document.addEventListener("DOMContentLoaded", async function () {
     const navUserName = document.getElementById("navUserName");
     const logoutBtn = document.getElementById("logoutBtn");
 
-    // Show guest navigation.
+    let currentUser = null;
+
     function showGuestNavigation() {
         if (guestNavActions) {
             guestNavActions.style.setProperty("display", "flex", "important");
@@ -24,9 +26,16 @@ document.addEventListener("DOMContentLoaded", async function () {
         if (userNavActions) {
             userNavActions.style.setProperty("display", "none", "important");
         }
+
+        if (dashboardNavItem) {
+            dashboardNavItem.style.display = "none";
+        }
+
+        if (profileNavItem) {
+            profileNavItem.style.display = "none";
+        }
     }
 
-    // Show authenticated navigation.
     function showUserNavigation() {
         if (guestNavActions) {
             guestNavActions.style.setProperty("display", "none", "important");
@@ -37,14 +46,43 @@ document.addEventListener("DOMContentLoaded", async function () {
         }
     }
 
-    // No token: show Login and Register.
+    function getDashboardUrl(role) {
+        switch (role) {
+            case "FREELANCER":
+                return "/freelancer-dashboard.html";
+
+            case "RECRUITER":
+                return "/recruiter-dashboard.html";
+
+            case "CLIENT":
+                return "/client-dashboard.html";
+
+            case "ADMIN":
+                return "/admin-dashboard.html";
+
+            default:
+                return "/";
+        }
+    }
+
+    function logout() {
+        localStorage.removeItem("skillconnect_token");
+        localStorage.removeItem("skillconnect_token_type");
+        window.location.href = "/";
+    }
+
+    if (logoutBtn) {
+        logoutBtn.addEventListener("click", logout);
+    }
+
+    // Load authenticated user
     if (!token) {
         showGuestNavigation();
+        setupOpportunityLinks();
         return;
     }
 
     try {
-
         const response = await fetch(`${window.API_BASE_URL}/api/users/me`, {
             method: "GET",
             headers: {
@@ -52,13 +90,12 @@ document.addEventListener("DOMContentLoaded", async function () {
             }
         });
 
-        // Expired or invalid token.
         if (response.status === 401) {
-
             localStorage.removeItem("skillconnect_token");
             localStorage.removeItem("skillconnect_token_type");
 
             showGuestNavigation();
+            setupOpportunityLinks();
             return;
         }
 
@@ -66,64 +103,75 @@ document.addEventListener("DOMContentLoaded", async function () {
             throw new Error("Unable to load user information.");
         }
 
-        const profile = await response.json();
+        currentUser = await response.json();
 
-        // Display authenticated navigation.
         showUserNavigation();
 
-        // Display user's name.
         if (navUserName) {
-            navUserName.textContent = `Hello, ${profile.name}!`;
+            navUserName.textContent = `Hello, ${currentUser.name}!`;
         }
 
-        // Show My Profile.
         if (profileNavItem) {
             profileNavItem.style.display = "block";
         }
 
-        // Configure role-specific dashboard.
         if (dashboardNavItem && dashboardNavLink) {
-
-            switch (profile.role) {
-
-                case "FREELANCER":
-                    dashboardNavLink.href = "/freelancer-dashboard.html";
-                    dashboardNavItem.style.display = "block";
-                    break;
-
-                case "RECRUITER":
-                    dashboardNavLink.href = "/recruiter-dashboard.html";
-                    dashboardNavItem.style.display = "block";
-                    break;
-
-                case "ADMIN":
-                    dashboardNavLink.href = "/admin-dashboard.html";
-                    dashboardNavItem.style.display = "block";
-                    break;
-
-                default:
-                    dashboardNavItem.style.display = "none";
-            }
+            dashboardNavLink.href = getDashboardUrl(currentUser.role);
+            dashboardNavItem.style.display = "block";
         }
 
     } catch (error) {
-
         console.error("Navigation error:", error);
-        showGuestNavigation();
 
-        return;
+        localStorage.removeItem("skillconnect_token");
+        localStorage.removeItem("skillconnect_token_type");
+
+        currentUser = null;
+        showGuestNavigation();
     }
 
-    // Logout functionality.
-    if (logoutBtn) {
+    setupOpportunityLinks();
 
-        logoutBtn.addEventListener("click", function () {
+    // Configure homepage links according to the logged-in role
+    function setupOpportunityLinks() {
 
-            localStorage.removeItem("skillconnect_token");
-            localStorage.removeItem("skillconnect_token_type");
+        const freelancerLink =
+            document.getElementById("freelancerOpportunityLink");
 
-            window.location.href = "/";
-        });
+        const recruiterLink =
+            document.getElementById("recruiterOpportunityLink");
+
+        const clientLink =
+            document.getElementById("clientOpportunityLink");
+
+        if (freelancerLink) {
+            freelancerLink.href = "/jobs.html";
+        }
+
+        if (recruiterLink) {
+            recruiterLink.href =
+                currentUser?.role === "RECRUITER"
+                    ? "/recruiter-dashboard.html"
+                    : "/register.html?role=RECRUITER";
+        }
+
+        if (clientLink) {
+            clientLink.href =
+                currentUser?.role === "CLIENT"
+                    ? "/client-dashboard.html"
+                    : "/register.html?role=CLIENT";
+        }
+
+        // Update hero buttons
+        const hireTalentLink =
+            document.getElementById("hireTalentLink");
+
+        if (hireTalentLink) {
+            hireTalentLink.href =
+                currentUser?.role === "RECRUITER"
+                    ? "/recruiter-dashboard.html"
+                    : "/register.html?role=RECRUITER";
+        }
     }
 
 });

@@ -683,3 +683,743 @@ section {
     }
 
 }
+
+/* =========================================
+   SKILLCONNECT - DARK CHERRY THEME
+========================================= */
+
+:root {
+    --primary: #C41E3A;
+    --primary-dark: #991B2B;
+
+    --dark: #F5F5F5;
+    --text: #B0B0B0;
+    --light-bg: #1B1B1B;
+
+    --jet-black: #101010;
+    --smoke-grey: #252525;
+    --dark-grey: #353535;
+    --cherry-red: #C41E3A;
+}
+
+/* GLOBAL */
+
+body {
+    background: var(--jet-black) !important;
+    color: #F5F5F5 !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: #F5F5F5;
+}
+
+p, .text-secondary {
+    color: #B0B0B0 !important;
+}
+
+/* NAVBAR */
+
+.navbar {
+    background: var(--smoke-grey) !important;
+    border-bottom: 1px solid #353535;
+}
+
+.navbar-brand,
+.navbar-brand span {
+    color: #F5F5F5 !important;
+}
+
+.nav-link {
+    color: #D0D0D0 !important;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--cherry-red) !important;
+}
+
+.navbar-toggler {
+    background: #F5F5F5;
+}
+
+/* BUTTONS */
+
+.btn-primary {
+    background: var(--cherry-red) !important;
+    border-color: var(--cherry-red) !important;
+    color: white !important;
+}
+
+.btn-primary:hover {
+    background: #991B2B !important;
+    border-color: #991B2B !important;
+}
+
+.btn-outline-primary {
+    color: #F05A70 !important;
+    border-color: var(--cherry-red) !important;
+}
+
+.btn-outline-primary:hover {
+    background: var(--cherry-red) !important;
+    color: white !important;
+}
+
+/* HERO SECTION */
+
+.hero-section {
+    background: linear-gradient(120deg, #101010, #252525) !important;
+}
+
+.hero-title,
+.hero-title span {
+    color: #F5F5F5;
+}
+
+.hero-title span {
+    color: #E63950;
+}
+
+.hero-description,
+.hero-trust {
+    color: #B0B0B0;
+}
+
+.hero-badge {
+    background: #353535;
+    color: #F05A70;
+}
+
+.visual-circle {
+    background: linear-gradient(135deg, #353535, #252525);
+}
+
+.visual-card,
+.visual-decoration {
+    background: #252525;
+    color: #F5F5F5;
+    border: 1px solid #404040;
+}
+
+.main-card p,
+.floating-card small {
+    color: #B0B0B0;
+}
+
+.visual-progress {
+    background: #454545;
+}
+
+/* GENERAL SECTIONS */
+
+.opportunities-section,
+.how-section,
+.profile-page {
+    background: var(--jet-black) !important;
+}
+
+.section-heading h2,
+.section-heading p {
+    color: #F5F5F5;
+}
+
+.section-label,
+.opportunity-card a {
+    color: #E63950;
+}
+
+/* CARDS */
+
+.opportunity-card,
+.step-card,
+.profile-card {
+    background: var(--smoke-grey) !important;
+    border: 1px solid #404040 !important;
+    color: #F5F5F5;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+.opportunity-card:hover {
+    border-color: var(--cherry-red) !important;
+    box-shadow: 0 12px 35px rgba(196, 30, 58, 0.12);
+}
+
+.opportunity-card p,
+.step-card p {
+    color: #B0B0B0;
+}
+
+.freelancer-icon,
+.recruiter-icon,
+.client-icon {
+    background: #353535;
+    color: #E63950;
+}
+
+.step-number {
+    color: #555;
+}
+
+.step-icon {
+    color: #E63950;
+}
+
+/* CTA SECTION */
+
+.cta-section {
+    background: linear-gradient(120deg, #761326, #C41E3A) !important;
+}
+
+/* FOOTER */
+
+.footer {
+    background: #080808 !important;
+    color: #F5F5F5;
+}
+
+.footer-brand i {
+    color: #E63950;
+}
+
+.footer a:hover {
+    color: #E63950 !important;
+}
+
+/* PROFILE */
+
+.profile-welcome h2 {
+    color: #F5F5F5;
+}
+
+.profile-card .form-label {
+    color: #F5F5F5 !important;
+}
+
+.profile-avatar {
+    background: #353535;
+    color: #E63950;
+}
+
+.profile-heading-icon,
+.profile-info i {
+    color: #E63950;
+}
+
+/* FORMS */
+
+.form-control,
+.form-select,
+textarea {
+    background-color: #1B1B1B !important;
+    border: 1px solid #454545 !important;
+    color: #F5F5F5 !important;
+}
+
+.form-control::placeholder,
+textarea::placeholder {
+    color: #888 !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--cherry-red) !important;
+    box-shadow: 0 0 0 3px rgba(196, 30, 58, 0.18) !important;
+}
+
+.form-control[readonly],
+.form-control:disabled {
+    background: #353535 !important;
+    color: #B0B0B0 !important;
+}
+
+/* TABLES */
+
+.table {
+    color: #F5F5F5;
+    --bs-table-bg: #252525;
+    --bs-table-color: #F5F5F5;
+    --bs-table-border-color: #454545;
+}
+
+.table th {
+    background: #353535;
+    color: #F5F5F5;
+}
+
+/* BOOTSTRAP BACKGROUND OVERRIDES */
+
+.bg-white {
+    background-color: #252525 !important;
+}
+
+.bg-light {
+    background-color: #1B1B1B !important;
+}
+
+.text-dark {
+    color: #F5F5F5 !important;
+}
+
+.text-primary {
+    color: #E63950 !important;
+}
+
+.border {
+    border-color: #454545 !important;
+}
+
+/* JOB DETAILS AND AI ANALYSIS */
+
+.job-details-card,
+.info-box {
+    background: #252525 !important;
+    color: #F5F5F5;
+}
+
+.job-title,
+.section-title,
+.info-value {
+    color: #F5F5F5 !important;
+}
+
+.job-meta,
+.job-description,
+.info-label {
+    color: #B0B0B0 !important;
+}
+
+hr {
+    border-color: #555;
+    opacity: 0.7;
+}
+
+/* ALERTS */
+
+.alert-info {
+    background: #252525;
+    border-color: #454545;
+    color: #F5F5F5;
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+    width: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background: #101010;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #454545;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #C41E3A;
+}
+
+/* SELECTION */
+
+::selection {
+    background: #C41E3A;
+    color: white;
+}
+
+/* =========================================
+   SKILLCONNECT — GLOBAL DARK CHERRY THEME
+========================================= */
+
+:root {
+    --primary: #C41E3A;
+    --primary-dark: #991B2B;
+
+    --dark: #F5F5F5;
+    --text: #B0B0B0;
+    --light-bg: #101010;
+
+    --bg-main: #101010;
+    --bg-secondary: #1B1B1B;
+    --bg-card: #252525;
+
+    --text-main: #F5F5F5;
+    --text-muted: #B0B0B0;
+
+    --border-color: #454545;
+    --accent-bright: #E63950;
+}
+
+/* Base */
+
+html,
+body {
+    background-color: var(--bg-main) !important;
+    color: var(--text-main) !important;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+main,
+section,
+.profile-page {
+    color: var(--text-main);
+}
+
+/* Navbar */
+
+.navbar,
+.navbar.bg-white,
+.navbar-light {
+    background-color: var(--bg-card) !important;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.navbar-brand,
+.navbar-brand:hover {
+    color: var(--text-main) !important;
+}
+
+.brand-icon {
+    color: var(--accent-bright) !important;
+}
+
+.navbar .nav-link {
+    color: #D0D0D0 !important;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: var(--accent-bright) !important;
+}
+
+.navbar-toggler {
+    border-color: var(--border-color);
+}
+
+.navbar-toggler-icon {
+    filter: invert(1);
+}
+
+/* Headings and text */
+
+h1, h2, h3, h4, h5, h6,
+.text-dark {
+    color: var(--text-main) !important;
+}
+
+p,
+.text-muted,
+small {
+    color: var(--text-muted);
+}
+
+/* Sections and cards */
+
+.opportunities-section,
+.how-section,
+.profile-page,
+.jobs-header,
+.dashboard-section {
+    background: var(--bg-main) !important;
+}
+
+.opportunity-card,
+.step-card,
+.profile-card,
+.job-card,
+.filter-card,
+.card,
+.visual-card,
+.main-card {
+    background: var(--bg-card) !important;
+    color: var(--text-main) !important;
+    border-color: var(--border-color) !important;
+}
+
+.opportunity-card:hover,
+.job-card:hover {
+    border-color: var(--primary) !important;
+}
+
+/* Buttons */
+
+.btn-primary,
+.btn-danger {
+    background-color: var(--primary) !important;
+    border-color: var(--primary) !important;
+    color: #FFFFFF !important;
+}
+
+.btn-primary:hover,
+.btn-danger:hover {
+    background-color: var(--primary-dark) !important;
+    border-color: var(--primary-dark) !important;
+}
+
+.btn-outline-primary {
+    color: var(--accent-bright) !important;
+    border-color: var(--primary) !important;
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary) !important;
+    color: #FFFFFF !important;
+}
+
+.btn-outline-secondary {
+    color: var(--text-main) !important;
+    border-color: var(--border-color) !important;
+}
+
+.btn-outline-secondary:hover {
+    background-color: var(--bg-card) !important;
+}
+
+/* Links */
+
+a {
+    color: var(--accent-bright);
+}
+
+a:hover {
+    color: #FF6578;
+}
+
+/* Forms */
+
+.form-control,
+.form-select,
+textarea,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="search"],
+input[type="url"] {
+    background-color: var(--bg-secondary) !important;
+    color: var(--text-main) !important;
+    border-color: var(--border-color) !important;
+}
+
+.form-control::placeholder,
+textarea::placeholder {
+    color: #929292 !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--bg-secondary) !important;
+    color: var(--text-main) !important;
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 3px rgba(196, 30, 58, 0.18) !important;
+}
+
+.form-label,
+label {
+    color: var(--text-main);
+}
+
+/* Tables */
+
+.table {
+    --bs-table-bg: var(--bg-card);
+    --bs-table-color: var(--text-main);
+    --bs-table-border-color: var(--border-color);
+    --bs-table-striped-bg: var(--bg-secondary);
+    --bs-table-striped-color: var(--text-main);
+    --bs-table-hover-bg: #303030;
+    --bs-table-hover-color: #FFFFFF;
+}
+
+/* Bootstrap background utilities */
+
+.bg-white,
+.bg-light {
+    background-color: var(--bg-card) !important;
+}
+
+.text-primary {
+    color: var(--accent-bright) !important;
+}
+
+.border {
+    border-color: var(--border-color) !important;
+}
+
+/* Badges */
+
+.badge.bg-primary {
+    background-color: var(--primary) !important;
+}
+
+/* Alerts */
+
+.alert {
+    border-color: var(--border-color);
+}
+
+/* Footer */
+
+.footer {
+    background-color: #0B0B0B !important;
+    color: var(--text-main);
+    border-top: 1px solid var(--border-color);
+}
+
+.footer a:hover {
+    color: var(--accent-bright) !important;
+}
+
+/* Pagination */
+
+.page-link {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border-color: var(--border-color);
+}
+
+.page-link:hover {
+    background-color: var(--primary);
+    color: #FFFFFF;
+    border-color: var(--primary);
+}
+
+.page-item.active .page-link {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+/* Dropdowns */
+
+.dropdown-menu {
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
+}
+
+.dropdown-item {
+    color: var(--text-main);
+}
+
+.dropdown-item:hover {
+    background-color: var(--bg-secondary);
+    color: var(--accent-bright);
+}
+
+/* Horizontal rules */
+
+hr {
+    border-color: var(--border-color);
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-main);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #555555;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+}
+
+/* Text selection */
+
+::selection {
+    background: var(--primary);
+    color: #FFFFFF;
+}
+
+/* ==============================
+   NOTIFICATION CENTER
+============================== */
+
+.notification-card {
+    background-color: #252525;
+    border: 1px solid #454545;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+}
+
+.notification-card:hover {
+    border-color: #C41E3A;
+    transform: translateY(-2px);
+}
+
+.notification-unread {
+    border-left: 4px solid #E63950;
+}
+
+.notification-read {
+    border-left: 4px solid #454545;
+    opacity: 0.85;
+}
+
+.notification-icon {
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(196, 30, 58, 0.15);
+    color: #E63950;
+    border-radius: 50%;
+    font-size: 20px;
+}
+
+#notificationFilter {
+    background-color: #252525;
+    color: #F5F5F5;
+    border: 1px solid #454545;
+}
+
+#notificationFilter:focus {
+    border-color: #C41E3A;
+    box-shadow: 0 0 0 0.2rem rgba(196, 30, 58, 0.2);
+}
+
+#notificationFilter option {
+    background-color: #252525;
+    color: #F5F5F5;
+}
+
+#markAllReadBtn {
+    border-color: #C41E3A;
+    color: #E63950;
+}
+
+#markAllReadBtn:hover {
+    background-color: #C41E3A;
+    color: #FFFFFF;
+}
+
+#markAllReadBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.notification-card .card-body {
+    color: #F5F5F5;
+}
+
+@media (max-width: 576px) {
+    .notification-card .card-body {
+        flex-direction: column;
+        align-items: flex-start !important;
+    }
+
+    .notification-card .mark-read-btn {
+        width: 100%;
+    }
+}

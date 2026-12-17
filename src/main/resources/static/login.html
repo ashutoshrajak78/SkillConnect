@@ -12,7 +12,7 @@
 
     <style>
         body {
-            background: #f5f7fb;
+            background: #101010;
             min-height: 100vh;
         }
 
@@ -27,61 +27,99 @@
         .login-card {
             width: 100%;
             max-width: 440px;
-            background: #fff;
+            background: #252525;
             padding: 38px;
             border-radius: 16px;
-            box-shadow: 0 8px 35px rgba(0, 0, 0, 0.07);
+            border: 1px solid #454545;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
         }
 
         .login-title {
             font-weight: 700;
-            color: #1e293b;
+            color: #F5F5F5;
         }
 
         .login-subtitle {
-            color: #64748b;
+            color: #B0B0B0;
             font-size: 14px;
         }
 
         .form-label {
             font-weight: 600;
-            color: #334155;
+            color: #E5E5E5;
         }
 
         .form-control {
             padding: 12px;
             border-radius: 8px;
+            background: #1B1B1B !important;
+            color: #F5F5F5 !important;
+            border: 1px solid #454545 !important;
+        }
+
+        .form-control::placeholder {
+            color: #929292;
+        }
+
+        .form-control:focus {
+            border-color: #C41E3A !important;
+            box-shadow: 0 0 0 3px rgba(196, 30, 58, 0.18) !important;
         }
 
         .login-btn {
             padding: 12px;
             font-weight: 600;
             border-radius: 8px;
-            background: #2563eb;
-            border: none;
+            background: #C41E3A;
+            border: 1px solid #C41E3A;
+            color: #FFFFFF;
+            transition: 0.2s ease;
         }
 
         .login-btn:hover {
-            background: #1d4ed8;
+            background: #991B2B;
+            border-color: #991B2B;
         }
 
         .brand-name {
             font-size: 24px;
             font-weight: 700;
-            color: #2563eb;
+            color: #E63950;
             text-decoration: none;
+        }
+
+        .brand-name:hover {
+            color: #FF6578;
         }
 
         .error-message {
             display: none;
             font-size: 14px;
         }
+
+        .login-card .text-secondary {
+            color: #B0B0B0 !important;
+        }
+
+        .login-card .text-primary {
+            color: #E63950 !important;
+        }
+
+        .login-card a:hover {
+            color: #FF6578 !important;
+        }
+
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 28px 22px;
+            }
+        }
     </style>
 </head>
 
 <body>
 
-<nav class="navbar bg-white shadow-sm">
+<nav class="navbar shadow-sm">
     <div class="container">
         <a class="brand-name" href="/">SkillConnect</a>
 
@@ -159,7 +197,9 @@
     </div>
 
 </div>
+
 <script src="/js/auth-redirect.js"></script>
 <script src="/js/auth.js"></script>
+
 </body>
 </html>

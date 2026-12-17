@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+&#x20;   <meta charset="UTF-8">
+&#x20;   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>Freelancer Profile | SkillConnect</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet">
+
+<link rel="stylesheet" href="/css/style.css">
+
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark">
+&#x20;   <div class="container">
+&#x20;       <a class="navbar-brand fw-bold" href="/index.html">SkillConnect</a>
+
+
+    <div class="d-flex gap-3 align-items-center">
+        <a href="/freelancers.html" class="nav-link">Find Freelancers</a>
+        <a href="#" id="dashboardLink" class="nav-link">Dashboard</a>
+        <button class="btn btn-outline-light btn-sm" id="logoutBtn">
+            Logout
+        </button>
+    </div>
+</div>
+
+</nav>
+
+<main class="container py-5">
+
+<div id="messageBox" class="alert d-none"></div>
+
+<div id="profileContainer" class="card p-4 shadow-sm d-none">
+
+    <div class="text-center">
+
+        <img id="profilePicture"
+             src="https://placehold.co/150x150?text=Profile"
+             class="rounded-circle mb-3"
+             style="width:150px;height:150px;object-fit:cover;"
+             alt="Freelancer profile picture">
+
+        <h2 id="freelancerName" class="fw-bold"></h2>
+
+        <span class="badge bg-success">Freelancer</span>
+
+    </div>
+
+    <hr>
+
+    <div class="mt-3">
+        <h5>About</h5>
+        <p id="freelancerBio">No bio available.</p>
+    </div>
+
+    <div class="mt-3">
+        <h5>Skills</h5>
+        <p id="freelancerSkills">Not specified.</p>
+    </div>
+
+    <div class="mt-4 text-center">
+
+        <button id="viewResumeBtn" class="btn btn-danger d-none">
+            View Resume
+        </button>
+
+        <p id="noResumeMessage" class="text-secondary d-none">
+            This freelancer has not uploaded a resume.
+        </p>
+
+    </div>
+
+    <hr>
+
+    <!-- Direct Invitation Section -->
+    <div id="invitationSection" class="mt-3 text-center d-none">
+
+        <h5>Interested in Working Together?</h5>
+
+        <p class="text-secondary">
+            Contact this freelancer by sending a work invitation or request.
+        </p>
+
+        <button id="openInvitationBtn" class="btn btn-danger">
+            Send Invitation
+        </button>
+
+    </div>
+
+</div>
+
+</main>
+
+<!-- Invitation Modal -->
+
+<div class="modal fade" id="invitationModal" tabindex="-1"
+&#x20;    aria-labelledby="invitationModalLabel" aria-hidden="true">
+
+
+<div class="modal-dialog modal-dialog-centered">
+
+    <div class="modal-content"
+         style="background:#252525;color:#F5F5F5;">
+
+        <div class="modal-header border-secondary">
+
+            <h5 class="modal-title" id="invitationModalLabel">
+                Send Work Invitation
+            </h5>
+
+            <button type="button"
+                    class="btn-close btn-close-white"
+                    data-bs-dismiss="modal"
+                    aria-label="Close">
+            </button>
+
+        </div>
+
+        <div class="modal-body">
+
+            <form id="invitationForm">
+
+                <div class="mb-3">
+
+                    <label for="invitationTitle" class="form-label">
+                        Work Title
+                    </label>
+
+                    <input type="text"
+                           id="invitationTitle"
+                           class="form-control"
+                           maxlength="150"
+                           placeholder="e.g. Java Backend Developer"
+                           required>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label for="invitationMessage" class="form-label">
+                        Invitation Message
+                    </label>
+
+                    <textarea id="invitationMessage"
+                              class="form-control"
+                              rows="5"
+                              maxlength="2000"
+                              placeholder="Describe the work opportunity..."
+                              required></textarea>
+
+                </div>
+
+                <div id="invitationMessageBox"
+                     class="alert d-none">
+                </div>
+
+                <button type="submit"
+                        id="sendInvitationBtn"
+                        class="btn btn-danger w-100">
+
+                    Send Invitation
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/freelancer-profile.js"></script>
+
+</body> </html>
